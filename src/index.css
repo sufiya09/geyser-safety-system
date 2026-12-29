@@ -1,0 +1,316 @@
+
+/* ==========================================
+   GEYSERGUARD - GLOBAL THEME
+   Intelligent Monitoring. Proactive Protection.
+========================================== */
+
+:root {
+  font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --deep-emerald: #172F29;
+  --forest-green: #263F39;
+  --dark-sage: #36574B;
+  --muted-sage: #527C70;
+  --champagne-gold: #C49A52;
+  --soft-gold: #E8C98D;
+  --soft-sage: #DCE5D9;
+  --warm-ivory: #F3F0E6;
+  --text-muted: #78867D;
+
+  color: var(--forest-green);
+  background: var(--warm-ivory);
+  color-scheme: light;
+}
+
+/* Global reset */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--warm-ivory);
+  font-family: inherit;
+  overflow-x: hidden;
+}
+
+/* IMPORTANT: Remove default Vite flex-centering */
+
+#root {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Links */
+
+a {
+  font-weight: 500;
+  color: var(--muted-sage);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--champagne-gold);
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--forest-green);
+}
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--champagne-gold);
+  outline-offset: 3px;
+}
+
+/* Inputs */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* Images */
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Selection */
+
+::selection {
+  background: var(--champagne-gold);
+  color: var(--deep-emerald);
+}
+
+/* ==========================================
+   MATERIAL UI - GEYSERGUARD THEME
+========================================== */
+
+/* Primary contained buttons */
+
+.MuiButton-contained:not(.MuiButton-colorError) {
+  background-color: var(--forest-green);
+  color: #ffffff;
+}
+
+.MuiButton-contained:not(.MuiButton-colorError):hover {
+  background-color: var(--deep-emerald);
+}
+
+/* Outlined buttons */
+
+.MuiButton-outlined {
+  border-color: var(--muted-sage);
+  color: var(--forest-green);
+}
+
+.MuiButton-outlined:hover {
+  border-color: var(--champagne-gold);
+  background-color: rgba(196, 154, 82, 0.08);
+}
+
+/* Text buttons */
+
+.MuiButton-text {
+  color: var(--muted-sage);
+}
+
+.MuiButton-text:hover {
+  background-color: rgba(196, 154, 82, 0.1);
+}
+
+/* Icon buttons */
+
+.MuiIconButton-root {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.MuiIconButton-root:hover {
+  color: var(--champagne-gold);
+  background-color: rgba(196, 154, 82, 0.08);
+}
+
+/* Focus states */
+
+.MuiButton-root:focus-visible,
+.MuiIconButton-root:focus-visible {
+  outline: 2px solid var(--champagne-gold);
+  outline-offset: 2px;
+}
+
+/* Input focus borders */
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--muted-sage);
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--champagne-gold);
+  border-width: 2px;
+}
+
+/* Input labels */
+
+.MuiInputLabel-root.Mui-focused {
+  color: var(--muted-sage);
+}
+
+/* Switch */
+
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked {
+  color: var(--champagne-gold);
+}
+
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--champagne-gold);
+}
+
+/* Checkbox */
+
+.MuiCheckbox-root.Mui-checked {
+  color: var(--muted-sage);
+}
+
+/* Selected tabs and toggle buttons */
+
+.MuiToggleButton-root.Mui-selected {
+  color: var(--forest-green);
+  background-color: var(--soft-sage);
+  border-color: var(--champagne-gold);
+}
+
+.MuiToggleButton-root.Mui-selected:hover {
+  background-color: var(--soft-sage);
+}
+
+/* ==========================================
+   DASHBOARD STYLES
+========================================== */
+
+.dashboard-container {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--warm-ivory);
+  color: var(--forest-green);
+}
+
+.geyser-card {
+  background: #FBFAF6;
+  border: 1px solid #D9DFD4;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 25px rgba(38, 63, 57, 0.06);
+  transition: all 0.3s ease;
+}
+
+.geyser-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(38, 63, 57, 0.11);
+}
+
+/* Safety status indicators */
+
+.status-safe {
+  color: #287653;
+  background: #E0F0E5;
+}
+
+.status-warning {
+  color: #A66A17;
+  background: #FFF0D2;
+}
+
+.status-critical {
+  color: #B63E3E;
+  background: #FBE5E5;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-sage);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest-green);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 850px) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 600px) {
+  .geyser-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
