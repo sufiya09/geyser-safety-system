@@ -1,0 +1,360 @@
+
+.gg-settings-page {
+  width: 100%;
+  min-width: 0;
+  color: #263A33;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.gg-settings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.gg-settings-eyebrow {
+  color: #C49A52;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gg-settings-heading h1 {
+  margin: 9px 0 6px;
+  color: #172F29;
+  font-size: 27px;
+}
+
+.gg-settings-heading p {
+  margin: 0;
+  color: #829087;
+  font-size: 13px;
+}
+
+.gg-settings-heading-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #E2EAE1;
+  color: #527C70;
+}
+
+.gg-settings-success {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  background: #E5F0E7;
+  color: #47755B;
+  font-size: 12px;
+}
+
+.gg-settings-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.gg-settings-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #E5E2D8;
+  border-radius: 13px;
+  background: #FBFAF6;
+  box-shadow: 0 3px 12px rgba(23, 47, 41, 0.035);
+}
+
+.gg-settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.gg-settings-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #E5ECE5;
+  color: #527C70;
+}
+
+.gg-settings-card-heading h2 {
+  margin: 0;
+  color: #172F29;
+  font-size: 14px;
+}
+
+.gg-settings-card-heading p {
+  margin: 5px 0 0;
+  color: #829087;
+  font-size: 10px;
+}
+
+.gg-settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.gg-settings-field:last-child {
+  margin-bottom: 0;
+}
+
+.gg-settings-field label {
+  color: #52665C;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gg-settings-field input,
+.gg-settings-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #E5E2D8;
+  border-radius: 8px;
+  outline: none;
+  background: #FFFFFF;
+  color: #263A33;
+  font-size: 12px;
+}
+
+.gg-settings-field input:focus,
+.gg-settings-field select:focus {
+  border-color: #527C70;
+  box-shadow: 0 0 0 3px rgba(82, 124, 112, 0.10);
+}
+
+.gg-settings-field input[readonly] {
+  background: #F1F2EA;
+  color: #829087;
+}
+
+.gg-settings-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 0;
+  border-bottom: 1px solid #EEECE5;
+}
+
+.gg-settings-toggle-row:first-of-type {
+  padding-top: 0;
+}
+
+.gg-settings-toggle-row:last-child {
+  border-bottom: 0;
+}
+
+.gg-settings-toggle-row strong {
+  display: block;
+  color: #263A33;
+  font-size: 11px;
+}
+
+.gg-settings-toggle-row p {
+  margin: 5px 0 0;
+  color: #829087;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gg-settings-switch {
+  width: 39px;
+  height: 22px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 20px;
+  background: #C9CEC8;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.gg-settings-switch span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: 0.2s ease;
+}
+
+.gg-settings-switch.enabled {
+  background: #527C70;
+}
+
+.gg-settings-switch.enabled span {
+  transform: translateX(17px);
+}
+
+.gg-system-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #EEECE5;
+  font-size: 11px;
+}
+
+.gg-system-info-row:last-child {
+  border-bottom: 0;
+}
+
+.gg-system-info-row > span {
+  color: #829087;
+}
+
+.gg-system-info-row > strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #263A33;
+  font-size: 10px;
+}
+
+.gg-system-connected {
+  color: #548D6C !important;
+}
+
+.gg-system-demo {
+  color: #A77D34 !important;
+}
+
+.gg-settings-save {
+  display: flex;
+  justify-content: flex-end;
+  margin: 20px 0;
+}
+
+.gg-settings-save button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px;
+  border: 0;
+  border-radius: 8px;
+  background: #172F29;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gg-settings-save button:hover {
+  background: #365C4E;
+}
+
+.gg-settings-logout {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 21px 23px;
+  margin-top: 24px;
+  border: 1px solid #E8D9D0;
+  border-radius: 12px;
+  background: #FBF7F3;
+}
+
+.gg-settings-logout-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #F1E5DF;
+  color: #A65E4F;
+}
+
+.gg-settings-logout-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.gg-settings-logout-copy h2 {
+  margin: 0;
+  color: #263A33;
+  font-size: 13px;
+}
+
+.gg-settings-logout-copy p {
+  margin: 6px 0 0;
+  color: #829087;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.gg-settings-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid #D7B9AD;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #A65E4F;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gg-settings-logout-button:hover {
+  background: #F5EAE5;
+}
+
+.gg-settings-logout-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.gg-settings-footer {
+  padding: 22px 2px 8px;
+  color: #89948B;
+  font-size: 10px;
+  text-align: center;
+}
+
+@media (max-width: 850px) {
+  .gg-settings-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .gg-settings-heading h1 {
+    font-size: 22px;
+  }
+
+  .gg-settings-card {
+    padding: 17px;
+  }
+
+  .gg-settings-logout {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 17px;
+  }
+
+  .gg-settings-logout-copy {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .gg-settings-logout-button {
+    width: 100%;
+  }
+}

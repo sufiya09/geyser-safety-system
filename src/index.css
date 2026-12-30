@@ -1,18 +1,8 @@
 
-/* ==========================================
-   GEYSERGUARD - GLOBAL THEME
-   Intelligent Monitoring. Proactive Protection.
-========================================== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
 
   --deep-emerald: #172F29;
   --forest-green: #263F39;
@@ -22,14 +12,17 @@
   --soft-gold: #E8C98D;
   --soft-sage: #DCE5D9;
   --warm-ivory: #F3F0E6;
+
+  --white: #FFFFFF;
+  --card-bg: #FBFAF6;
+  --border: #D9DFD4;
+  --text-main: #263F39;
   --text-muted: #78867D;
 
-  color: var(--forest-green);
-  background: var(--warm-ivory);
-  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
-
-/* Global reset */
 
 * {
   margin: 0;
@@ -46,206 +39,150 @@ body,
 }
 
 body {
-  min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
   background: var(--warm-ivory);
-  font-family: inherit;
+  color: var(--text-main);
   overflow-x: hidden;
 }
 
-/* IMPORTANT: Remove default Vite flex-centering */
-
-#root {
-  display: block;
-  width: 100%;
-  min-height: 100vh;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
-
-/* Links */
 
 a {
-  font-weight: 500;
-  color: var(--muted-sage);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.25s ease;
 }
 
-a:hover {
-  color: var(--champagne-gold);
-}
+/* Main application */
 
-/* Headings */
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--forest-green);
-}
-
-/* Buttons */
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-button:focus-visible {
-  outline: 2px solid var(--champagne-gold);
-  outline-offset: 3px;
-}
-
-/* Inputs */
-
-input,
-textarea,
-select {
-  font-family: inherit;
-}
-
-/* Images */
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-/* Selection */
-
-::selection {
-  background: var(--champagne-gold);
-  color: var(--deep-emerald);
-}
-
-/* ==========================================
-   MATERIAL UI - GEYSERGUARD THEME
-========================================== */
-
-/* Primary contained buttons */
-
-.MuiButton-contained:not(.MuiButton-colorError) {
-  background-color: var(--forest-green);
-  color: #ffffff;
-}
-
-.MuiButton-contained:not(.MuiButton-colorError):hover {
-  background-color: var(--deep-emerald);
-}
-
-/* Outlined buttons */
-
-.MuiButton-outlined {
-  border-color: var(--muted-sage);
-  color: var(--forest-green);
-}
-
-.MuiButton-outlined:hover {
-  border-color: var(--champagne-gold);
-  background-color: rgba(196, 154, 82, 0.08);
-}
-
-/* Text buttons */
-
-.MuiButton-text {
-  color: var(--muted-sage);
-}
-
-.MuiButton-text:hover {
-  background-color: rgba(196, 154, 82, 0.1);
-}
-
-/* Icon buttons */
-
-.MuiIconButton-root {
-  transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.MuiIconButton-root:hover {
-  color: var(--champagne-gold);
-  background-color: rgba(196, 154, 82, 0.08);
-}
-
-/* Focus states */
-
-.MuiButton-root:focus-visible,
-.MuiIconButton-root:focus-visible {
-  outline: 2px solid var(--champagne-gold);
-  outline-offset: 2px;
-}
-
-/* Input focus borders */
-
-.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-  border-color: var(--muted-sage);
-}
-
-.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: var(--champagne-gold);
-  border-width: 2px;
-}
-
-/* Input labels */
-
-.MuiInputLabel-root.Mui-focused {
-  color: var(--muted-sage);
-}
-
-/* Switch */
-
-.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked {
-  color: var(--champagne-gold);
-}
-
-.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
-  background-color: var(--champagne-gold);
-}
-
-/* Checkbox */
-
-.MuiCheckbox-root.Mui-checked {
-  color: var(--muted-sage);
-}
-
-/* Selected tabs and toggle buttons */
-
-.MuiToggleButton-root.Mui-selected {
-  color: var(--forest-green);
-  background-color: var(--soft-sage);
-  border-color: var(--champagne-gold);
-}
-
-.MuiToggleButton-root.Mui-selected:hover {
-  background-color: var(--soft-sage);
-}
-
-/* ==========================================
-   DASHBOARD STYLES
-========================================== */
-
-.dashboard-container {
-  width: 100%;
+.admin-container {
   min-height: 100vh;
   background: var(--warm-ivory);
-  color: var(--forest-green);
 }
 
+/* Sidebar */
+
+.admin-sidebar {
+  background: var(--deep-emerald);
+  color: var(--white);
+}
+
+.admin-sidebar a {
+  color: #DCE5D9;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+  background: var(--forest-green);
+  color: var(--soft-gold);
+}
+
+/* Header */
+
+.admin-header {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Page content */
+
+.admin-content {
+  background: var(--warm-ivory);
+  min-height: 100vh;
+  padding: 28px;
+}
+
+/* Dashboard cards */
+
+.admin-card,
+.dashboard-card,
 .geyser-card {
-  background: #FBFAF6;
-  border: 1px solid #D9DFD4;
-  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
   padding: 22px;
   box-shadow: 0 8px 25px rgba(38, 63, 57, 0.06);
-  transition: all 0.3s ease;
+  transition: 0.25s ease;
 }
 
+.admin-card:hover,
+.dashboard-card:hover,
 .geyser-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 30px rgba(38, 63, 57, 0.11);
 }
 
-/* Safety status indicators */
+/* Tables */
+
+.MuiTableContainer-root {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.MuiTableHead-root {
+  background: var(--soft-sage);
+}
+
+.MuiTableHead-root .MuiTableCell-root {
+  color: var(--deep-emerald);
+  font-weight: 700;
+}
+
+.MuiTableBody-root .MuiTableRow-root:hover {
+  background: rgba(82, 124, 112, 0.06);
+}
+
+/* Buttons */
+
+.MuiButton-contained:not(.MuiButton-colorError) {
+  background: var(--forest-green);
+  color: var(--white);
+  text-transform: none;
+  font-weight: 600;
+}
+
+.MuiButton-contained:not(.MuiButton-colorError):hover {
+  background: var(--deep-emerald);
+}
+
+.MuiButton-outlined {
+  border-color: var(--muted-sage);
+  color: var(--forest-green);
+  text-transform: none;
+}
+
+.MuiButton-outlined:hover {
+  border-color: var(--champagne-gold);
+  background: rgba(196, 154, 82, 0.08);
+}
+
+/* Inputs */
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--champagne-gold);
+}
+
+.MuiInputLabel-root.Mui-focused {
+  color: var(--muted-sage);
+}
+
+/* Icons */
+
+.MuiIconButton-root {
+  color: var(--forest-green);
+}
+
+.MuiIconButton-root:hover {
+  color: var(--champagne-gold);
+}
+
+/* Chips and statuses */
 
 .status-safe {
   color: #287653;
@@ -262,9 +199,19 @@ img {
   background: #FBE5E5;
 }
 
-/* ==========================================
-   SCROLLBAR
-========================================== */
+.status-offline {
+  color: #66736D;
+  background: #E8ECE8;
+}
+
+/* Dialogs */
+
+.MuiDialog-paper {
+  background: var(--card-bg) !important;
+  border-radius: 18px !important;
+}
+
+/* Scrollbar */
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -283,34 +230,16 @@ img {
   background: var(--forest-green);
 }
 
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
+/* Responsive */
 
-@media (max-width: 850px) {
-  body {
-    overflow-x: hidden;
-  }
-}
-
-@media (max-width: 600px) {
-  .geyser-card {
+@media (max-width: 768px) {
+  .admin-content {
     padding: 16px;
-    border-radius: 12px;
   }
-}
 
-/* ==========================================
-   ACCESSIBILITY
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .admin-card,
+  .dashboard-card {
+    padding: 16px;
+    border-radius: 14px;
   }
 }
