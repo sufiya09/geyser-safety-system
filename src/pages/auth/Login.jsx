@@ -13,6 +13,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Alert,
+  CircularProgress,
 } from "@mui/material";
 
 import {
@@ -28,6 +29,16 @@ import {
 
 import { useNavigate } from "react-router-dom";
 
+import {
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signOut,
+} from "firebase/auth";
+
+import { doc, getDoc } from "firebase/firestore";
+
+import { auth, db } from "../../firebase";
+
 function Login() {
   const navigate = useNavigate();
 
@@ -37,28 +48,121 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("info");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (!email.trim() || !password.trim()) {
-      setMessage("Please enter your email and password.");
-      return;
-    }
+    setMessage("");
+    setLoading(true);
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setMessage("Please enter a valid email address.");
-      return;
-    }
+    try {
+      if (!email.trim() || !password.trim()) {
+        setMessageType("warning");
+        setMessage("Please enter your email and password.");
+        return;
+      }
 
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        setMessageType("warning");
+        setMessage("Please enter a valid email address.");
+        return;
+      }
+
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
+
+      const loggedInUser = userCredential.user;
+
+      if (portal === "admin") {
+        // Verify admin permission using the user's UID.
+        const adminRef = doc(db, "users", loggedInUser.uid);
+        const adminSnapshot = await getDoc(adminRef);
+
+        if (!adminSnapshot.exists()) {
+          await signOut(auth);
+
+          setMessageType("error");
+          setMessage(
+            "Your Firebase account is valid, but admin access has not been configured yet."
+          );
+          return;
+        }
+
+        const adminData = adminSnapshot.data();
+
+        if (
+          adminData.role?.toLowerCase() !== "admin" ||
+          adminData.email?.toLowerCase() !== loggedInUser.email?.toLowerCase()
+        ) {
+          await signOut(auth);
+
+          setMessageType("error");
+          setMessage("You do not have permission to access the admin portal.");
+          return;
+        }
+
+        navigate("/admin/dashboard", { replace: true });
+      } else {
+        navigate("/user/dashboard", { replace: true });
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+
+      setMessageType("error");
+
+      switch (error.code) {
+        case "auth/invalid-credential":
+        case "auth/wrong-password":
+        case "auth/user-not-found":
+          setMessage("Incorrect email or password.");
+          break;
+
+        case "auth/invalid-email":
+          setMessage("Please enter a valid email address.");
+          break;
+
+        case "auth/too-many-requests":
+          setMessage("Too many attempts. Please try again later.");
+          break;
+
+        case "auth/network-request-failed":
+          setMessage("Network error. Check your internet connection.");
+          break;
+
+        default:
+          setMessage(
+            "Login failed. Please check your Firebase configuration and try again."
+          );
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
     setMessage("");
 
-    // Demo navigation only. Real authentication
-    // will be connected to the backend later.
-    if (portal === "admin") {
-      navigate("/admin/dashboard");
-    } else {
-      navigate("/user/dashboard");
+    if (!email.trim()) {
+      setMessageType("warning");
+      setMessage("Enter your registered email address first.");
+      return;
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+
+      setMessageType("success");
+      setMessage("Password reset email sent. Please check your inbox.");
+    } catch (error) {
+      console.error("Password reset error:", error);
+
+      setMessageType("error");
+      setMessage("Unable to send the reset email. Please check the email address.");
     }
   };
 
@@ -177,7 +281,10 @@ function Login() {
               exclusive
               fullWidth
               onChange={(e, value) => {
-                if (value) setPortal(value);
+                if (value) {
+                  setPortal(value);
+                  setMessage("");
+                }
               }}
               className="gg-portal-group"
             >
@@ -276,19 +383,16 @@ function Login() {
                 />
 
                 <Button
+                  type="button"
                   className="gg-forgot"
-                  onClick={() =>
-                    setMessage(
-                      "Password recovery will be available after backend integration."
-                    )
-                  }
+                  onClick={handleForgotPassword}
                 >
                   Forgot Password?
                 </Button>
               </Box>
 
               {message && (
-                <Alert severity="info" sx={{ mb: 2 }}>
+                <Alert severity={messageType} sx={{ mb: 2 }}>
                   {message}
                 </Alert>
               )}
@@ -297,9 +401,16 @@ function Login() {
                 type="submit"
                 fullWidth
                 className="gg-submit"
-                endIcon={<ArrowForward />}
+                endIcon={
+                  loading ? (
+                    <CircularProgress size={18} color="inherit" />
+                  ) : (
+                    <ArrowForward />
+                  )
+                }
+                disabled={loading}
               >
-                Access Dashboard
+                {loading ? "Signing in..." : "Access Dashboard"}
               </Button>
 
             </Box>
@@ -333,17 +444,8 @@ function Login() {
           position: relative;
           overflow: hidden;
           background:
-            radial-gradient(
-              circle at 15% 15%,
-              rgba(82,124,112,0.3),
-              transparent 40%
-            ),
-            linear-gradient(
-              145deg,
-              #172F29,
-              #263F39 55%,
-              #172F29
-            );
+            radial-gradient(circle at 15% 15%, rgba(82,124,112,0.3), transparent 40%),
+            linear-gradient(145deg, #172F29, #263F39 55%, #172F29);
           color: #F3F0E6;
         }
 
@@ -633,6 +735,11 @@ function Login() {
           background: #172F29 !important;
           transform: translateY(-2px);
           box-shadow: 0 8px 20px rgba(38,63,57,0.15) !important;
+        }
+
+        .gg-submit:disabled {
+          opacity: 0.7;
+          color: #F3F0E6 !important;
         }
 
         .gg-security {

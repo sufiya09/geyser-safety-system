@@ -1,77 +1,111 @@
 
-export const users = [
-  {
-    id: "user001",
-    name: "Rahul Sharma",
-    email: "rahul@example.com",
-    phone: "+91 9000000001",
-    company: "AquaHeat Technologies",
-    role: "Customer",
-    status: "Active",
-    joined: "12 Nov 2026",
-    location: "Hyderabad",
-    geysers: 2,
-    devices: ["GYS-1001", "GYS-1005"],
-    alerts: 1,
-  },
-  {
-    id: "user002",
-    name: "Priya Reddy",
-    email: "priya@example.com",
-    phone: "+91 9000000002",
-    company: "ThermoCare Solutions",
-    role: "Customer",
-    status: "Active",
-    joined: "18 Nov 2026",
-    location: "Secunderabad",
-    geysers: 1,
-    devices: ["GYS-1002"],
-    alerts: 0,
-  },
-  {
-    id: "user003",
-    name: "Arjun Khan",
-    email: "arjun@example.com",
-    phone: "+91 9000000003",
-    company: "PureHeat Systems",
-    role: "Company Manager",
-    status: "Active",
-    joined: "20 Nov 2026",
-    location: "Warangal",
-    geysers: 3,
-    devices: ["GYS-1003", "GYS-1006", "GYS-1007"],
-    alerts: 2,
-  },
-  {
-    id: "user004",
-    name: "Ananya Rao",
-    email: "ananya@example.com",
-    phone: "+91 9000000004",
-    company: "Vertex Appliances",
-    role: "Customer",
-    status: "Pending",
-    joined: "02 Dec 2026",
-    location: "Hyderabad",
-    geysers: 1,
-    devices: ["GYS-1004"],
-    alerts: 0,
-  },
-  {
-    id: "user005",
-    name: "Mohammed Faiz",
-    email: "faiz@example.com",
-    phone: "+91 9000000005",
-    company: "SafeFlow Industries",
-    role: "Customer",
-    status: "Inactive",
-    joined: "05 Dec 2026",
-    location: "Nizamabad",
-    geysers: 1,
-    devices: ["GYS-1008"],
-    alerts: 0,
-  },
-];
+import {
+  collection,
+  getDocs,
+  addDoc,
+  doc,
+  updateDoc,
+  deleteDoc,
+} from "firebase/firestore";
 
-export function getUserById(id) {
+import { auth, db } from "../../firebase";
+import { onAuthStateChanged } from "firebase/auth";
+
+// Get the currently logged-in user
+const getLoggedInUser = () => {
+  if (auth.currentUser) {
+    return Promise.resolve(auth.currentUser);
+  }
+
+  return new Promise((resolve, reject) => {
+    let unsubscribe = () => {};
+
+    unsubscribe = onAuthStateChanged(
+      auth,
+      (user) => {
+        unsubscribe();
+        resolve(user);
+      },
+      (error) => {
+        unsubscribe();
+        reject(error);
+      }
+    );
+  });
+};
+
+// Get the managedUsers subcollection
+// inside the logged-in admin's users document
+const getUsersCollection = async () => {
+  const user = await getLoggedInUser();
+
+  if (!user) {
+    throw new Error("Please log in first.");
+  }
+
+  return collection(
+    db,
+    "users",
+    user.uid,
+    "managedUsers"
+  );
+};
+
+// Get all users
+export const getUsers = async () => {
+  const usersCollection = await getUsersCollection();
+
+  const snapshot = await getDocs(usersCollection);
+
+  return snapshot.docs.map((userDoc) => ({
+    ...userDoc.data(),
+    id: userDoc.id,
+  }));
+};
+
+// Add a new user
+export const addUser = async (userData) => {
+  const usersCollection = await getUsersCollection();
+
+  const { id, ...data } = userData;
+
+  const documentRef = await addDoc(usersCollection, data);
+
+  return {
+    ...data,
+    id: documentRef.id,
+  };
+};
+
+// Update an existing user
+export const updateUser = async (id, userData) => {
+  const usersCollection = await getUsersCollection();
+
+  const { id: ignoredId, ...data } = userData;
+
+  await updateDoc(
+    doc(usersCollection, id),
+    data
+  );
+
+  return {
+    ...data,
+    id,
+  };
+};
+
+// Delete a user
+export const deleteUser = async (id) => {
+  const usersCollection = await getUsersCollection();
+
+  await deleteDoc(
+    doc(usersCollection, id)
+  );
+};
+
+// Get one user by document ID
+export const getUserById = async (id) => {
+  const users = await getUsers();
+
   return users.find((user) => user.id === id);
-}
+};

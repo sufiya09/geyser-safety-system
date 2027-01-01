@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
@@ -21,9 +21,57 @@ export default function CompanyDetails() {
   const { companyId } = useParams();
   const navigate = useNavigate();
 
-  const company = getCompanyById(companyId);
+  const [company, setCompany] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  if (!company) {
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadCompany = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getCompanyById(companyId);
+
+        if (isMounted) {
+          setCompany(data);
+        }
+      } catch (err) {
+        console.error("Company details error:", err);
+
+        if (isMounted) {
+          setError("Unable to load company details. Please check Firebase permissions.");
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    if (companyId) {
+      loadCompany();
+    } else {
+      setLoading(false);
+      setError("Company ID is missing.");
+    }
+
+    return () => {
+      isMounted = false;
+    };
+  }, [companyId]);
+
+  if (loading) {
+    return (
+      <div className="company-page">
+        <p>Loading company details...</p>
+      </div>
+    );
+  }
+
+  if (error || !company) {
     return (
       <div className="company-page">
         <button
@@ -32,35 +80,24 @@ export default function CompanyDetails() {
         >
           <ArrowLeft size={17} /> Back to Companies
         </button>
+
         <div className="company-empty">
-          Company not found. Please select a company from the directory.
+          {error || "Company not found. Please select a company from the directory."}
         </div>
       </div>
     );
   }
 
   const statistics = [
-    {
-      label: "Registered Users",
-      value: company.users,
-      icon: Users,
-    },
-    {
-      label: "Registered Devices",
-      value: company.devices,
-      icon: Cpu,
-    },
-    {
-      label: "Online Devices",
-      value: company.onlineDevices,
-      icon: Wifi,
-    },
-    {
-      label: "Open Alerts",
-      value: company.alerts,
-      icon: ShieldAlert,
-    },
+    { label: "Registered Users", value: company.users ?? 0, icon: Users },
+    { label: "Registered Devices", value: company.devices ?? 0, icon: Cpu },
+    { label: "Online Devices", value: company.onlineDevices ?? 0, icon: Wifi },
+    { label: "Open Alerts", value: company.alerts ?? 0, icon: ShieldAlert },
   ];
+
+  const onlineDevices = Number(company.onlineDevices ?? 0);
+  const totalDevices = Number(company.devices ?? 0);
+  const offlineDevices = Math.max(0, totalDevices - onlineDevices);
 
   return (
     <div className="company-page">
@@ -77,17 +114,20 @@ export default function CompanyDetails() {
         </div>
 
         <div className="company-profile-main">
-          <span className="company-eyebrow">COMPANY PROFILE / {company.code}</span>
-          <h1>{company.name}</h1>
-          <p>{company.category}</p>
+          <span className="company-eyebrow">
+            COMPANY PROFILE / {company.code || company.id}
+          </span>
+          <h1>{company.name || "Unnamed Company"}</h1>
+          <p>{company.category || "Not specified"}</p>
           <div className="company-profile-location">
             <MapPin size={15} />
-            {company.city}, {company.state}
+            {company.city || ""}{company.city && company.state ? ", " : ""}
+            {company.state || ""}
           </div>
         </div>
 
-        <span className={`company-status ${company.status.toLowerCase()}`}>
-          {company.status}
+        <span className={`company-status ${(company.status || "Active").toLowerCase()}`}>
+          {company.status || "Active"}
         </span>
       </section>
 
@@ -119,32 +159,34 @@ export default function CompanyDetails() {
             <Building2 size={22} />
           </div>
 
-          <p className="company-description">{company.description}</p>
+          <p className="company-description">
+            {company.description || "No company description available."}
+          </p>
 
           <div className="company-information-grid">
             <div>
               <span>Company ID</span>
-              <strong>{company.code}</strong>
+              <strong>{company.code || company.id}</strong>
             </div>
             <div>
               <span>Company Type</span>
-              <strong>{company.category}</strong>
+              <strong>{company.category || "Not specified"}</strong>
             </div>
             <div>
               <span>Contact Person</span>
-              <strong>{company.contactPerson}</strong>
+              <strong>{company.contactPerson || "Not specified"}</strong>
             </div>
             <div>
               <span>Registered On</span>
-              <strong>{company.registeredOn}</strong>
+              <strong>{company.registeredOn || "Not specified"}</strong>
             </div>
             <div>
               <span>Account Status</span>
-              <strong>{company.status}</strong>
+              <strong>{company.status || "Active"}</strong>
             </div>
             <div>
               <span>Registered Address</span>
-              <strong>{company.address}</strong>
+              <strong>{company.address || "Not specified"}</strong>
             </div>
           </div>
         </section>
@@ -162,7 +204,7 @@ export default function CompanyDetails() {
             <Mail size={19} />
             <div>
               <span>Email Address</span>
-              <strong>{company.email}</strong>
+              <strong>{company.email || "Not specified"}</strong>
             </div>
           </div>
 
@@ -170,7 +212,7 @@ export default function CompanyDetails() {
             <Phone size={19} />
             <div>
               <span>Phone Number</span>
-              <strong>{company.phone}</strong>
+              <strong>{company.phone || "Not specified"}</strong>
             </div>
           </div>
 
@@ -178,7 +220,7 @@ export default function CompanyDetails() {
             <MapPin size={19} />
             <div>
               <span>Location</span>
-              <strong>{company.address}</strong>
+              <strong>{company.address || "Not specified"}</strong>
             </div>
           </div>
 
@@ -186,7 +228,7 @@ export default function CompanyDetails() {
             <CalendarDays size={19} />
             <div>
               <span>Registration Date</span>
-              <strong>{company.registeredOn}</strong>
+              <strong>{company.registeredOn || "Not specified"}</strong>
             </div>
           </div>
         </section>
@@ -209,15 +251,15 @@ export default function CompanyDetails() {
         <div className="company-connectivity">
           <div>
             <span>Online</span>
-            <strong>{company.onlineDevices}</strong>
+            <strong>{onlineDevices}</strong>
           </div>
           <div>
             <span>Offline</span>
-            <strong>{company.devices - company.onlineDevices}</strong>
+            <strong>{offlineDevices}</strong>
           </div>
           <div>
             <span>Total Devices</span>
-            <strong>{company.devices}</strong>
+            <strong>{totalDevices}</strong>
           </div>
         </div>
 
@@ -225,8 +267,8 @@ export default function CompanyDetails() {
           <span
             style={{
               width: `${
-                company.devices
-                  ? (company.onlineDevices / company.devices) * 100
+                totalDevices
+                  ? (onlineDevices / totalDevices) * 100
                   : 0
               }%`,
             }}

@@ -1,20 +1,25 @@
 
-import { initializeApp } from "firebase/app";
+import { initializeApp, getApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
 
+// Your existing Firebase project configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAjUVkli0JMmmv8D8gSNJ4pXEGCnhSpcO0",
+  authDomain: "geyser-safety-system-5a097.firebaseapp.com",
+  projectId: "geyser-safety-system-5a097",
+  storageBucket: "geyser-safety-system-5a097.firebasestorage.app",
+  messagingSenderId: "347453832735",
+  appId: "1:347453832735:web:ccdfcfac099390d6959f2a"
 };
 
-const app = initializeApp(firebaseConfig);
+// Initialize Firebase only once
+const app = getApps().length
+  ? getApp()
+  : initializeApp(firebaseConfig);
 
+// Export Firebase Authentication and Firestore
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-export const storage = getStorage(app);
+
+export default app;
