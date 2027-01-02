@@ -1,10 +1,11 @@
 
 .um-page {
+  width: 100%;
   min-height: 100%;
-  padding: 28px;
-  background: #f3f0e6;
-  color: #263f39;
-  font-family: "Inter", sans-serif;
+  padding: 0;
+  background: transparent;
+  color: #203b35;
+  font-family: inherit;
 }
 
 .um-heading {
@@ -367,7 +368,7 @@
 
 @media (max-width: 600px) {
   .um-page {
-    padding: 17px;
+    padding: 0;
   }
 
   .um-heading {
@@ -389,3 +390,244 @@
   }
 }
 
+/* DARK THEME */
+
+:root[data-gg-admin-appearance="dark"] .um-page {
+  background: transparent;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-heading h1 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-heading p,
+:root[data-gg-admin-appearance="dark"] .um-panel-header p {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-eyebrow {
+  color: #d8b779;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-add-btn,
+:root[data-gg-admin-appearance="dark"] .um-save-btn {
+  background: #527c70;
+  color: #ffffff;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-add-btn:hover,
+:root[data-gg-admin-appearance="dark"] .um-save-btn:hover {
+  background: #668f7d;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-add-btn:disabled,
+:root[data-gg-admin-appearance="dark"] .um-save-btn:disabled,
+:root[data-gg-admin-appearance="dark"] .um-cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-stat-card {
+  background: #243b32;
+  border-color: #3b5548;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-stat-card > svg {
+  background: #344f42;
+  color: #b9d9c2;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-stat-card span {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-stat-card h2 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-panel {
+  background: #1c3029;
+  border-color: #354b40;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-panel-header {
+  border-color: #3b5145;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-panel-header h2 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-search {
+  background: #243b32;
+  border-color: #40594b;
+  color: #a5bda9;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-search:focus-within {
+  border-color: #91b9a0;
+  box-shadow: 0 0 0 3px rgba(145, 185, 160, 0.12);
+}
+
+:root[data-gg-admin-appearance="dark"] .um-search input {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-search input::placeholder {
+  color: #91a398;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-table th {
+  background: #263e34;
+  color: #b5c7ba;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-table td {
+  color: #c8d6cc;
+  border-color: #354b40;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-table tbody tr:hover {
+  background: #2a4237;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-table tbody tr:last-child td {
+  border-bottom-color: transparent;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-user strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-avatar {
+  background: #344f42;
+  color: #c5dfcd;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-contact span {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-status.active {
+  background: #254c37;
+  color: #9bd7ad;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-status.inactive {
+  background: #554329;
+  color: #edc77d;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-actions button {
+  background: #30483c;
+  border-color: #496354;
+  color: #b9d9c2;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-actions button:hover {
+  background: #405d4b;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-actions button.delete {
+  color: #f09a91;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-actions button.delete:hover {
+  background: #593a37;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-empty {
+  color: #a5b5aa !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal {
+  background: #1c3029;
+  border: 1px solid #40594b;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal-header h2 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal-header p {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal-header button {
+  color: #b5c7ba;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal-header button:hover {
+  color: #ffffff;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal form label {
+  color: #c5d8ca;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal form input,
+:root[data-gg-admin-appearance="dark"] .um-modal form select {
+  background: #243b32;
+  border-color: #496354;
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal form input::placeholder {
+  color: #91a398;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal form select option {
+  background: #243b32;
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal form input:focus,
+:root[data-gg-admin-appearance="dark"] .um-modal form select:focus {
+  border-color: #91b9a0;
+  box-shadow: 0 0 0 3px rgba(145, 185, 160, 0.12);
+}
+
+:root[data-gg-admin-appearance="dark"] .um-cancel-btn {
+  background: #30483c;
+  border-color: #496354;
+  color: #dcebe0;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-cancel-btn:hover {
+  background: #405d4b;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal > h3 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal > p {
+  color: #bdcfc2;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-page [role="status"] {
+  background: #254c37 !important;
+  color: #bce8c7 !important;
+  border-color: #3d7650 !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-page > [role="alert"] {
+  background: #512f2d !important;
+  color: #ffc0b8 !important;
+  border-color: #804943 !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal::-webkit-scrollbar {
+  width: 7px;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal::-webkit-scrollbar-thumb {
+  background: #527c70;
+  border-radius: 10px;
+}
+
+:root[data-gg-admin-appearance="dark"] .um-modal::-webkit-scrollbar-track {
+  background: #1c3029;
+}

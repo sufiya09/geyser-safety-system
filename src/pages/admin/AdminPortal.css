@@ -1,7 +1,7 @@
 
 /* =========================================
    GEYSERGUARD ADMIN PORTAL
-   Emerald Green and Warm Ivory Theme
+   Exact Dashboard Shared Layout
 ========================================= */
 
 * {
@@ -12,19 +12,16 @@
   display: flex;
   width: 100%;
   min-height: 100vh;
-  background: #f3f5f0;
+  background: #f3f5f1;
   color: #203b35;
   font-family: inherit;
 }
 
-/* =========================================
-   SIDEBAR
-========================================= */
+/* SIDEBAR */
 
 .gg-admin-sidebar {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0 auto 0 0;
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -32,9 +29,8 @@
   height: 100vh;
   padding: 22px 15px 18px;
   overflow-y: auto;
-  background: #173f39;
-  color: #f3f0e6;
-  transition: transform 0.3s ease;
+  background: #172f29;
+  color: #fff;
 }
 
 .gg-admin-brand {
@@ -43,176 +39,172 @@
   gap: 11px;
   min-height: 65px;
   padding: 0 7px 19px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(255,255,255,.13);
 }
 
 .gg-admin-brand-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 43px;
   height: 43px;
   flex-shrink: 0;
   border-radius: 13px;
   background: #c49a52;
-  color: #173f39;
+  color: #172f29;
 }
 
 .gg-admin-brand-text h2 {
+  display: block;
   margin: 0;
   color: #fff;
-  font-size: 17px;
-  font-weight: 750;
-  letter-spacing: 0.6px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .6px;
 }
 
 .gg-admin-brand-text span {
   display: block;
   margin-top: 4px;
-  color: #d9dfd6;
+  color: #c4d2c9;
   font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
+  font-weight: 400;
+  letter-spacing: 1.4px;
 }
 
-.gg-admin-close-sidebar {
+.gg-admin-close-menu {
   display: none;
   margin-left: auto;
-  border: none;
+  border: 0;
   background: transparent;
   color: white;
   cursor: pointer;
 }
 
-/* SIDEBAR LABEL */
-
-.gg-admin-sidebar-label {
-  margin: 26px 10px 13px;
-  color: #a9c0b5;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
 /* NAVIGATION */
 
 .gg-admin-navigation {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  padding-top: 20px;
+}
+
+.gg-admin-nav-group {
+  margin-bottom: 18px;
+}
+
+.gg-admin-nav-heading {
+  display: block;
+  margin: 0 10px 8px;
+  color: #9eb5a9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
 }
 
 .gg-admin-nav-link {
   display: flex;
   align-items: center;
-  gap: 14px;
-  min-height: 47px;
-  padding: 0 15px;
-  border-radius: 12px;
-  color: #e0e9e3;
+  gap: 13px;
+  width: 100%;
+  min-height: 43px;
+  padding: 0 13px;
+  margin: 3px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #dce6df;
+  text-align: left;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 450;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.gg-admin-nav-link svg {
-  flex-shrink: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: .2s ease;
 }
 
 .gg-admin-nav-link:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255,255,255,.09);
   color: #fff;
 }
 
 .gg-admin-nav-link.active {
   background: #ead8a6;
-  color: #173f39;
+  color: #172f29;
   font-weight: 700;
 }
 
-/* SIDEBAR FOOTER */
+/* SIDEBAR BOTTOM */
 
-.gg-admin-sidebar-footer {
+.gg-admin-sidebar-bottom {
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 18px;
 }
 
-.gg-admin-admin-profile {
+.gg-admin-profile {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 5px 18px;
+  gap: 11px;
+  padding: 12px 5px 17px;
 }
 
 .gg-admin-avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 47px;
-  height: 47px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   border-radius: 50%;
   background: #ead8a6;
-  color: #173f39;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.gg-admin-profile-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  color: #172f29;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .gg-admin-profile-info strong {
+  display: block;
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .gg-admin-profile-info span {
-  color: #c2d1c8;
-  font-size: 11px;
+  display: block;
+  margin-top: 4px;
+  color: #b8c9bf;
+  font-size: 10px;
+  font-weight: 400;
 }
 
 .gg-admin-logout {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
+  gap: 11px;
   width: 100%;
-  min-height: 48px;
-  padding: 0 15px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 11px;
+  min-height: 43px;
+  padding: 0 13px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 10px;
   background: transparent;
-  color: #fff;
-  font-size: 14px;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
   cursor: pointer;
-  transition: 0.2s ease;
 }
 
 .gg-admin-logout:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255,255,255,.09);
   border-color: #c49a52;
 }
 
-/* =========================================
-   MAIN CONTENT
-========================================= */
+/* MAIN AREA */
 
 .gg-admin-main {
-  display: flex;
-  flex-direction: column;
-  width: calc(100% - 255px);
   min-height: 100vh;
+  width: calc(100% - 255px);
   margin-left: 255px;
   min-width: 0;
 }
 
-/* =========================================
-   TOP HEADER
-========================================= */
+/* TOPBAR */
 
 .gg-admin-topbar {
   position: sticky;
@@ -221,52 +213,53 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  width: 100%;
-  min-height: 82px;
-  padding: 14px 32px;
+  gap: 18px;
+  min-height: 78px;
+  padding: 13px 30px;
   background: #fbfaf6;
-  border-bottom: 1px solid #e7e9e2;
+  border-bottom: 1px solid #e8ebe5;
 }
 
-.gg-admin-topbar-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.gg-admin-heading h1 {
-  margin: 0;
-  color: #172f29;
-  font-size: 21px;
-  font-weight: 750;
-  letter-spacing: 0.5px;
-}
-
-.gg-admin-heading p {
-  margin: 4px 0 0;
-  color: #718078;
-  font-size: 13px;
-}
-
+.gg-admin-topbar-left,
 .gg-admin-topbar-right {
   display: flex;
   align-items: center;
-  gap: 18px;
 }
 
-/* SYSTEM STATUS */
+.gg-admin-topbar-left {
+  gap: 13px;
+}
+
+.gg-admin-topbar-right {
+  gap: 17px;
+}
+
+.gg-admin-topbar-title span {
+  display: block;
+  color: #172f29;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.gg-admin-topbar-title p {
+  display: block;
+  margin: 4px 0 0;
+  color: #7b8981;
+  font-size: 11px;
+  font-weight: 400;
+}
 
 .gg-admin-system-status {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 14px;
-  border: 1px solid #e1e9df;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #dce8dc;
   border-radius: 30px;
-  background: #f3f7f0;
-  color: #356b50;
-  font-size: 12px;
+  background: #f1f7f0;
+  color: #39734d;
+  font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -274,67 +267,48 @@
 .gg-admin-status-dot {
   width: 8px;
   height: 8px;
-  flex-shrink: 0;
   border-radius: 50%;
-  background: #4b9b68;
+  background: #4c9a65;
 }
-
-/* NOTIFICATION */
 
 .gg-admin-notification {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  border: 1px solid #e5e8df;
-  border-radius: 13px;
-  background: #fff;
+  display: grid;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border: 1px solid #e8ebe5;
+  border-radius: 12px;
+  background: white;
   color: #263f39;
   cursor: pointer;
-  transition: 0.2s ease;
 }
 
 .gg-admin-notification:hover {
-  background: #f3f0e6;
   border-color: #c49a52;
+  background: #f3f0e6;
 }
 
-.gg-admin-notification-dot {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  border: 1px solid white;
-  border-radius: 50%;
-  background: #c49a52;
-}
-
-/* MENU BUTTON */
-
-.gg-admin-menu-button {
+.gg-admin-menu-toggle {
   display: none;
-  align-items: center;
-  justify-content: center;
+  place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid #e5e8df;
+  border: 1px solid #e8ebe5;
   border-radius: 10px;
   background: white;
-  color: #173f39;
+  color: #172f29;
   cursor: pointer;
 }
 
-/* PAGE CONTENT */
+/* CONTENT */
 
 .gg-admin-page-content {
-  flex: 1;
   width: 100%;
+  max-width: 1700px;
   min-width: 0;
-  padding: 28px 32px;
+  margin: 0 auto;
+  padding: 27px 30px;
 }
 
 /* MOBILE OVERLAY */
@@ -343,23 +317,57 @@
   display: none;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* DARK THEME */
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-layout {
+  background: #111c19;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-sidebar {
+  background: #172f29;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-topbar {
+  background: #1a2924;
+  border-bottom-color: #30443b;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-topbar-title span {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-topbar-title p {
+  color: #a8b9ae;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-system-status {
+  background: #20372b;
+  border-color: #385b42;
+  color: #a9ddb5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-admin-notification,
+:root[data-gg-admin-appearance="dark"] .gg-admin-menu-toggle {
+  background: #263a32;
+  border-color: #40564a;
+  color: #e3eee7;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .gg-admin-sidebar {
     transform: translateX(-100%);
+    transition: transform .3s ease;
   }
 
-  .gg-admin-sidebar.open {
+  .gg-admin-sidebar.gg-admin-sidebar-open {
     transform: translateX(0);
   }
 
-  .gg-admin-close-sidebar {
+  .gg-admin-close-menu {
     display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .gg-admin-main {
@@ -367,35 +375,22 @@
     margin-left: 0;
   }
 
-  .gg-admin-menu-button {
-    display: flex;
+  .gg-admin-menu-toggle {
+    display: grid;
   }
 
   .gg-admin-overlay {
+    display: block;
     position: fixed;
     inset: 0;
     z-index: 999;
-    display: block;
-    background: rgba(10, 25, 20, 0.45);
+    background: rgba(10,25,20,.48);
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .gg-admin-topbar {
-    min-height: 72px;
     padding: 12px 15px;
-  }
-
-  .gg-admin-topbar-left {
-    gap: 9px;
-  }
-
-  .gg-admin-heading h1 {
-    font-size: 16px;
-  }
-
-  .gg-admin-heading p {
-    font-size: 11px;
   }
 
   .gg-admin-topbar-right {
@@ -403,27 +398,11 @@
   }
 
   .gg-admin-system-status {
-    gap: 6px;
-    padding: 7px 9px;
-    font-size: 10px;
-  }
-
-  .gg-admin-notification {
-    width: 38px;
-    height: 38px;
+    padding: 8px;
+    font-size: 0;
   }
 
   .gg-admin-page-content {
-    padding: 20px 15px;
-  }
-}
-
-@media (max-width: 390px) {
-  .gg-admin-system-status {
-    padding: 7px;
-  }
-
-  .gg-admin-system-status span:last-child {
-    display: none;
+    padding: 16px;
   }
 }

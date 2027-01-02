@@ -357,3 +357,184 @@
     padding: 14px;
   }
 }
+
+/* =========================================
+   REPORTS & ANALYTICS - ADMIN DARK THEME
+========================================= */
+
+/* Main page */
+
+:root[data-gg-admin-appearance="dark"] .ra-page {
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-eyebrow {
+  color: #8dbba5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-header h1,
+:root[data-gg-admin-appearance="dark"] .ra-stat-card h2,
+:root[data-gg-admin-appearance="dark"] .ra-card-heading h2,
+:root[data-gg-admin-appearance="dark"] .ra-report-heading h2 {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-header p,
+:root[data-gg-admin-appearance="dark"] .ra-card-heading p,
+:root[data-gg-admin-appearance="dark"] .ra-report-heading p {
+  color: #a9bcb0;
+}
+
+/* Export button */
+
+:root[data-gg-admin-appearance="dark"] .ra-export-btn {
+  background: #527c65;
+  color: #ffffff;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-export-btn:hover {
+  background: #659477;
+}
+
+/* Reporting period filter */
+
+:root[data-gg-admin-appearance="dark"] .ra-filter-bar {
+  background: #22372d;
+  border-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-filter-bar > div {
+  color: #c0d0c5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-filter-bar svg,
+:root[data-gg-admin-appearance="dark"] .ra-card-heading > svg {
+  color: #8dbba5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-filter-bar select,
+:root[data-gg-admin-appearance="dark"] .ra-report-heading select {
+  background: #192b22;
+  border-color: #405849;
+  color: #edf5ef;
+}
+
+/* Statistics */
+
+:root[data-gg-admin-appearance="dark"] .ra-stat-card {
+  background: #22372d;
+  border-color: #354d40;
+  box-shadow: none;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-stat-top {
+  color: #b6c9bc;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-stat-top svg {
+  color: #8dbba5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-stat-card > p {
+  color: #a9bcb0;
+}
+
+/* Chart cards */
+
+:root[data-gg-admin-appearance="dark"] .ra-chart-card {
+  background: #22372d;
+  border-color: #354d40;
+  box-shadow: none;
+}
+
+/* Recharts text, axes and grid */
+
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-cartesian-axis-tick-value,
+:root[data-gg-admin-appearance="dark"] .ra-pie-chart .recharts-legend-item-text {
+  fill: #b6c9bc !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-cartesian-axis-line,
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-cartesian-axis-tick-line {
+  stroke: #587064;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-cartesian-grid line {
+  stroke: #405849;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-tooltip-cursor {
+  fill: rgba(141, 187, 165, 0.08);
+}
+
+/* Chart tooltips */
+
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-tooltip-wrapper .recharts-default-tooltip,
+:root[data-gg-admin-appearance="dark"] .ra-pie-chart .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #192b22 !important;
+  border: 1px solid #405849 !important;
+  border-radius: 8px;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-tooltip-label,
+:root[data-gg-admin-appearance="dark"] .ra-chart .recharts-tooltip-item,
+:root[data-gg-admin-appearance="dark"] .ra-pie-chart .recharts-tooltip-label,
+:root[data-gg-admin-appearance="dark"] .ra-pie-chart .recharts-tooltip-item {
+  color: #edf5ef !important;
+}
+
+/* Report table */
+
+:root[data-gg-admin-appearance="dark"] .ra-report-card {
+  background: #22372d;
+  border-color: #354d40;
+  box-shadow: none;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-report-heading {
+  border-bottom-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-table th {
+  background: #2b4235;
+  color: #b6c9bc;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-table td {
+  color: #c0d0c5;
+  border-bottom-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-table tbody tr:hover {
+  background: #293f33;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-table td strong {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-table td svg {
+  color: #8dbba5;
+}
+
+/* Report status */
+
+:root[data-gg-admin-appearance="dark"] .ra-completed {
+  background: #294b37;
+  color: #a5d9b3;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-processing {
+  background: #51482e;
+  color: #ecd28a;
+}
+
+:root[data-gg-admin-appearance="dark"] .ra-empty {
+  color: #a9bcb0 !important;
+}
+
+/* Scrollbars */
+
+:root[data-gg-admin-appearance="dark"] .ra-table-scroll {
+  scrollbar-color: #526e5c #22372d;
+}

@@ -1,15 +1,15 @@
 
 /* =========================================
    GEYSERGUARD - DEVICE MANAGEMENT
-   Emerald / Forest Green / Champagne Gold
+   SHARED ADMIN LAYOUT
 ========================================= */
 
 .gg-devices-page {
   width: 100%;
   min-height: 100%;
-  padding: 28px;
+  padding: 0;
   color: #203b35;
-  background: #f3f0e6;
+  background: transparent;
   font-family: inherit;
 }
 
@@ -26,7 +26,7 @@
   margin-bottom: 8px;
   color: #527c70;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 1.5px;
 }
 
@@ -34,13 +34,13 @@
   margin: 0;
   color: #172f29;
   font-size: 29px;
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .gg-devices-header p {
   margin: 8px 0 0;
   color: #71817a;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .gg-device-primary-btn {
@@ -54,14 +54,13 @@
   background: #263f39;
   color: #fff;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.2s ease;
 }
 
 .gg-device-primary-btn:hover {
   background: #172f29;
-  transform: translateY(-1px);
 }
 
 .gg-device-stats {
@@ -80,7 +79,6 @@
   border: 1px solid #e4e6dc;
   border-radius: 13px;
   background: #fbfaf6;
-  box-shadow: 0 3px 12px rgba(23, 47, 41, 0.035);
 }
 
 .gg-device-stats article > svg {
@@ -107,7 +105,6 @@
   border: 1px solid #e5e7de;
   border-radius: 14px;
   background: #fbfaf6;
-  box-shadow: 0 4px 15px rgba(23, 47, 41, 0.04);
 }
 
 .gg-device-toolbar {
@@ -201,7 +198,7 @@
   background: #f6f6ef;
   color: #7b8980;
   font-size: 10px;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: 0.7px;
 }
 
@@ -347,7 +344,7 @@
   gap: 7px;
   color: #40594e;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .gg-device-modal form input {
@@ -398,50 +395,7 @@
   color: #263f39;
 }
 
-@media (max-width: 1050px) {
-  .gg-device-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .gg-device-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .gg-device-controls {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 600px) {
-  .gg-devices-page {
-    padding: 17px;
-  }
-
-  .gg-devices-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .gg-devices-header h1 {
-    font-size: 24px;
-  }
-
-  .gg-device-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .gg-device-search {
-    width: 100%;
-  }
-
-  .gg-device-modal {
-    padding: 24px 19px;
-  }
-}
-
-/* Device Details Page */
+/* DEVICE DETAILS */
 
 .gg-device-details-grid {
   display: grid;
@@ -488,6 +442,24 @@
   font-size: 12px;
 }
 
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .gg-device-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gg-device-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gg-device-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 700px) {
   .gg-device-details-grid,
   .gg-device-maintenance-content {
@@ -495,3 +467,261 @@
   }
 }
 
+@media (max-width: 600px) {
+  .gg-devices-page {
+    padding: 0;
+  }
+
+  .gg-devices-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gg-devices-header h1 {
+    font-size: 24px;
+  }
+
+  .gg-device-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .gg-device-search {
+    width: 100%;
+  }
+
+  .gg-device-modal {
+    padding: 24px 19px;
+  }
+}
+
+/* =========================================
+   ADMIN DARK THEME
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .gg-devices-page {
+  background: transparent;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-devices-eyebrow {
+  color: #91b9a5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-devices-header h1,
+:root[data-gg-admin-appearance="dark"] .gg-device-stats article strong {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-devices-header p {
+  color: #a1b2a8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-primary-btn {
+  background: #477d65;
+  color: #ffffff;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-primary-btn:hover {
+  background: #589475;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-stats article,
+:root[data-gg-admin-appearance="dark"] .gg-device-panel {
+  background: #202f29;
+  border-color: #35483e;
+  box-shadow: none;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-stats article > svg,
+:root[data-gg-admin-appearance="dark"] .gg-device-location svg {
+  color: #91c5a7;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-stats article span {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-toolbar {
+  border-bottom-color: #35483e;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-toolbar h2 {
+  color: #e8f1ea;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-toolbar p {
+  color: #a0b0a5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-search,
+:root[data-gg-admin-appearance="dark"] .gg-device-controls select,
+:root[data-gg-admin-appearance="dark"] .gg-device-refresh {
+  background: #182720;
+  border-color: #405448;
+  color: #dce9df;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-search input {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-search input::placeholder {
+  color: #91a398;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-controls select option {
+  background: #202f29;
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-refresh:hover {
+  background: #30483a;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-table th {
+  background: #26382f;
+  color: #aabaae;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-table td {
+  border-bottom-color: #34463b;
+  color: #c2d0c5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-table tbody tr:hover {
+  background: #293b31;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-table td strong {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-table td small {
+  color: #9aa99e;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-status.is-online {
+  background: #244b36;
+  color: #9de0b5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-status.is-offline {
+  background: #51302d;
+  color: #f1aaa0;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-actions button {
+  background: #26382f;
+  border-color: #405448;
+  color: #a8d0b6;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-actions button:hover {
+  border-color: #c49a52;
+  color: #f0d49a;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-actions button:last-child:hover {
+  color: #ffaaa0;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-empty {
+  color: #aab9ad !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal {
+  background: #202f29;
+  border-color: #405448;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-close {
+  background: #34483b;
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal h2 {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal form label {
+  color: #c5d5c9;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal form input {
+  background: #17251e;
+  border-color: #405448;
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal form input::placeholder {
+  color: #8fa195;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal form input:focus {
+  border-color: #91b99d;
+  box-shadow: 0 0 0 3px rgba(145, 185, 157, 0.12);
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-cancel-btn {
+  background: #293b31;
+  border-color: #465a4c;
+  color: #dce9df;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-cancel-btn:hover {
+  background: #354a3c;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-details p {
+  border-bottom-color: #405448;
+  color: #b9cabe;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-details strong {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-maintenance-content > div {
+  background: #26382f;
+  border-color: #405448;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-maintenance-content svg {
+  color: #91c5a7;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-maintenance-content strong {
+  color: #eaf3ec;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-maintenance-content p {
+  color: #aabaae;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-devices-page > div[style*="background: rgb(233, 248, 239)"] {
+  background: #244b36 !important;
+  color: #a9e5bd !important;
+  border-color: #386b4b !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-devices-page > div[style*="background: rgb(255, 240, 240)"] {
+  background: #512d2d !important;
+  color: #ffb4aa !important;
+  border-color: #75413d !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal > div[style*="background: rgb(255, 240, 240)"] {
+  background: #51302d !important;
+  color: #ffaaa0 !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-modal > p {
+  color: #b9cabe !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-device-primary-btn:disabled,
+:root[data-gg-admin-appearance="dark"] .gg-device-cancel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

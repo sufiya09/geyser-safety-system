@@ -1,18 +1,46 @@
 
 import {
   collection,
-  collectionGroup,
   getDocs,
-  getDoc,
-  addDoc,
   updateDoc,
   deleteDoc,
   doc,
 } from "firebase/firestore";
 
+import { onAuthStateChanged } from "firebase/auth";
 import { auth, db } from "../../firebase";
 
-// Convert Firestore data into a format used by DeviceManagement.jsx
+// ========================================
+// WAIT FOR FIREBASE LOGIN
+// ========================================
+
+const checkLogin = () => {
+  return new Promise((resolve, reject) => {
+    const unsubscribe = onAuthStateChanged(
+      auth,
+      (user) => {
+        unsubscribe();
+
+        if (user) {
+          resolve(user);
+        } else {
+          reject(
+            new Error("Please log in to manage devices.")
+          );
+        }
+      },
+      (error) => {
+        unsubscribe();
+        reject(error);
+      }
+    );
+  });
+};
+
+// ========================================
+// FORMAT GEYSER DATA
+// ========================================
+
 const formatDevice = (snapshot, ownerData = {}) => {
   const data = snapshot.data();
 
@@ -24,13 +52,35 @@ const formatDevice = (snapshot, ownerData = {}) => {
     ownerUid: snapshot.ref.parent.parent?.id,
 
     serialNumber: data.serialNumber || snapshot.id,
-    name: data["geyser name"] || data.name || "Unnamed Geyser",
-    company: data.company || data.brand || "—",
-    owner: ownerData.name || ownerData.email || "Unknown User",
+
+    name:
+      data["geyser name"] ||
+      data.geyserName ||
+      data.name ||
+      "Unnamed Geyser",
+
+    company:
+      data.company ||
+      data.brand ||
+      "—",
+
+    owner:
+      ownerData.name ||
+      ownerData.displayName ||
+      ownerData.email ||
+      "Unknown User",
+
+    ownerEmail: ownerData.email || "—",
+
     location: data.location || "—",
-    model: data.model || data.capacity || "—",
+
+    model:
+      data.model ||
+      data.capacity ||
+      "—",
 
     temperature: Number(data.temperature || 0),
+
     pressure: Number(data.pressure || 0),
 
     status:
@@ -40,99 +90,132 @@ const formatDevice = (snapshot, ownerData = {}) => {
         ? "Offline"
         : "Unknown",
 
-    health: data.safetyStatus || data.health || "Unknown",
+    health:
+      data.safetyStatus ||
+      data.health ||
+      "Unknown",
+
     safetyStatus: data.safetyStatus || "Unknown",
 
     lastSeen: data.lastSeen || "—",
+
     installedOn: data.installedOn || "—",
+
     alerts: Number(data.alerts || 0),
   };
 };
 
-// Get all geysers registered by all users
-export const getDevices = async () => {
-  if (!auth.currentUser) {
-    throw new Error("Please log in to view devices.");
+// ========================================
+// VALIDATE GEYSER REFERENCE
+// ========================================
+
+const getDeviceReference = (device) => {
+  if (!device?.id || !device?.ownerUid) {
+    throw new Error("Invalid device information.");
   }
 
-  const devicesSnapshot = await getDocs(
-    collectionGroup(db, "my geyser")
+  if (device.firestorePath) {
+    const parts = device.firestorePath.split("/");
+
+    if (
+      parts.length !== 4 ||
+      parts[0] !== "users" ||
+      parts[1] !== device.ownerUid ||
+      parts[2] !== "geysers" ||
+      parts[3] !== device.id
+    ) {
+      throw new Error("Invalid geyser document path.");
+    }
+
+    return doc(db, device.firestorePath);
+  }
+
+  return doc(
+    db,
+    "users",
+    device.ownerUid,
+    "geysers",
+    device.id
+  );
+};
+
+// ========================================
+// GET ALL USERS' GEYSERS
+// ========================================
+
+export const getDevices = async () => {
+  await checkLogin();
+
+  // Read all user documents
+  const usersSnapshot = await getDocs(
+    collection(db, "users")
   );
 
-  const devices = await Promise.all(
-    devicesSnapshot.docs.map(async (deviceDoc) => {
-      const ownerRef = deviceDoc.ref.parent.parent;
+  const devices = [];
 
-      let ownerData = {};
+  // Read each user's geyser collection
+  for (const userDoc of usersSnapshot.docs) {
+    const ownerData = userDoc.data();
 
-      if (ownerRef) {
-        const ownerSnapshot = await getDoc(ownerRef);
+    const geysersSnapshot = await getDocs(
+      collection(
+        db,
+        "users",
+        userDoc.id,
+        "geysers"
+      )
+    );
 
-        if (ownerSnapshot.exists()) {
-          ownerData = ownerSnapshot.data();
-        }
-      }
-
-      return formatDevice(deviceDoc, ownerData);
-    })
-  );
+    geysersSnapshot.docs.forEach((geyserDoc) => {
+      devices.push(
+        formatDevice(geyserDoc, ownerData)
+      );
+    });
+  }
 
   return devices;
 };
 
-// Get one device by its Firestore document ID
-export const getDeviceById = async (id) => {
+// ========================================
+// GET ONE GEYSER
+// ========================================
+
+export const getDeviceById = async (id, ownerUid = null) => {
+  await checkLogin();
+
   const allDevices = await getDevices();
 
-  return allDevices.find((device) => device.id === id) || null;
-};
-
-// Add a device under the currently logged-in admin account
-export const addDevice = async (deviceData) => {
-  if (!auth.currentUser) {
-    throw new Error("Please log in before adding a device.");
-  }
-
-  const deviceCollection = collection(
-    db,
-    "users",
-    auth.currentUser.uid,
-    "my geyser"
+  return (
+    allDevices.find(
+      (device) =>
+        device.id === id &&
+        (!ownerUid || device.ownerUid === ownerUid)
+    ) || null
   );
-
-  const newDevice = {
-    brand: deviceData.company || deviceData.brand || "",
-    capacity: deviceData.capacity || "",
-    "geyser name": deviceData.name || "",
-    location: deviceData.location || "",
-    status: deviceData.status || "on",
-    temperature: Number(deviceData.temperature || 0),
-  };
-
-  const result = await addDoc(deviceCollection, newDevice);
-
-  return {
-    id: result.id,
-    firestorePath: result.path,
-    ...deviceData,
-  };
 };
 
-// Update an existing device
+// ========================================
+// ADMIN MANUAL ADDITION DISABLED
+// ========================================
+
+export const addDevice = async () => {
+  throw new Error(
+    "Manual device registration is disabled. Users must register their own geysers."
+  );
+};
+
+// ========================================
+// UPDATE GEYSER
+// ========================================
+
 export const updateDevice = async (device, updates) => {
-  if (!auth.currentUser) {
-    throw new Error("Please log in before updating a device.");
+  await checkLogin();
+
+  if (!updates || Object.keys(updates).length === 0) {
+    throw new Error("No changes were provided.");
   }
 
-  const deviceRef = device.firestorePath
-    ? doc(db, device.firestorePath)
-    : doc(
-        db,
-        "users",
-        auth.currentUser.uid,
-        "my geyser",
-        device.id
-      );
+  const deviceRef = getDeviceReference(device);
 
   const updatedData = {};
 
@@ -149,12 +232,29 @@ export const updateDevice = async (device, updates) => {
   }
 
   if (updates.temperature !== undefined) {
-    updatedData.temperature = Number(updates.temperature);
+    const temperature = Number(updates.temperature);
+
+    if (!Number.isFinite(temperature)) {
+      throw new Error("Invalid temperature value.");
+    }
+
+    updatedData.temperature = temperature;
   }
 
   if (updates.status !== undefined) {
-    updatedData.status =
-      updates.status === "Online" ? "on" : "off";
+    const status = String(updates.status).toLowerCase();
+
+    if (status === "online" || status === "on") {
+      updatedData.status = "on";
+    } else if (status === "offline" || status === "off") {
+      updatedData.status = "off";
+    } else {
+      throw new Error("Please select a valid device status.");
+    }
+  }
+
+  if (Object.keys(updatedData).length === 0) {
+    throw new Error("No valid device changes were provided.");
   }
 
   await updateDoc(deviceRef, updatedData);
@@ -165,21 +265,14 @@ export const updateDevice = async (device, updates) => {
   };
 };
 
-// Delete an existing device
-export const deleteDevice = async (device) => {
-  if (!auth.currentUser) {
-    throw new Error("Please log in before deleting a device.");
-  }
+// ========================================
+// DELETE GEYSER
+// ========================================
 
-  const deviceRef = device.firestorePath
-    ? doc(db, device.firestorePath)
-    : doc(
-        db,
-        "users",
-        auth.currentUser.uid,
-        "my geyser",
-        device.id
-      );
+export const deleteDevice = async (device) => {
+  await checkLogin();
+
+  const deviceRef = getDeviceReference(device);
 
   await deleteDoc(deviceRef);
 

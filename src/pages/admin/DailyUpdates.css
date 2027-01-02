@@ -462,3 +462,241 @@
     padding: 18px;
   }
 }
+
+/* =========================================
+   DAILY UPDATES - ADMIN DARK THEME
+========================================= */
+
+/* Main page */
+
+:root[data-gg-admin-appearance="dark"] .gu-page {
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-eyebrow {
+  color: #8dbba5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-header h1,
+:root[data-gg-admin-appearance="dark"] .gu-stat-card h2,
+:root[data-gg-admin-appearance="dark"] .gu-table-heading h2,
+:root[data-gg-admin-appearance="dark"] .gu-modal-header h2 {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-header p,
+:root[data-gg-admin-appearance="dark"] .gu-table-heading p,
+:root[data-gg-admin-appearance="dark"] .gu-modal-header p {
+  color: #a9bcb0;
+}
+
+/* Add update button */
+
+:root[data-gg-admin-appearance="dark"] .gu-primary-btn {
+  background: #527c65;
+  color: #ffffff;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-primary-btn:hover {
+  background: #659477;
+}
+
+/* Statistics cards */
+
+:root[data-gg-admin-appearance="dark"] .gu-stat-card {
+  background: #22372d;
+  border-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-stat-card span {
+  color: #a9bcb0;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-stat-icon.total {
+  background: #304a3b;
+  color: #a8cdb5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-stat-icon.completed {
+  background: #294b37;
+  color: #a5d9b3;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-stat-icon.progress {
+  background: #51482e;
+  color: #ecd28a;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-stat-icon.pending {
+  background: #57332f;
+  color: #ffb2a3;
+}
+
+/* Search and filters */
+
+:root[data-gg-admin-appearance="dark"] .gu-search,
+:root[data-gg-admin-appearance="dark"] .gu-toolbar select {
+  background: #22372d;
+  border-color: #405849;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-search input {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-search input::placeholder {
+  color: #91a699;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-search:focus-within {
+  border-color: #8dbba5;
+  box-shadow: 0 0 0 3px rgba(141, 187, 165, 0.12);
+}
+
+/* Updates table */
+
+:root[data-gg-admin-appearance="dark"] .gu-table-card {
+  background: #22372d;
+  border-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-table-heading {
+  border-bottom-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-table th {
+  background: #2b4235;
+  color: #b6c9bc;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-table td {
+  color: #c0d0c5;
+  border-bottom-color: #354d40;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-table tbody tr:hover {
+  background: #293f33;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-id {
+  color: #8dbba5 !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-title-cell {
+  color: #edf5ef !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-empty {
+  color: #a9bcb0 !important;
+}
+
+/* Status badges */
+
+:root[data-gg-admin-appearance="dark"] .gu-status.completed {
+  background: #294b37;
+  color: #a5d9b3;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-status.progress {
+  background: #51482e;
+  color: #ecd28a;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-status.pending {
+  background: #57332f;
+  color: #ffb2a3;
+}
+
+/* Table action buttons */
+
+:root[data-gg-admin-appearance="dark"] .gu-actions button,
+:root[data-gg-admin-appearance="dark"] .gu-close-btn {
+  background: #293f33;
+  border-color: #405849;
+  color: #a8cdb5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-actions button:hover,
+:root[data-gg-admin-appearance="dark"] .gu-close-btn:hover {
+  background: #354f40;
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-actions .gu-delete-btn {
+  color: #ffaaa0;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-actions .gu-delete-btn:hover {
+  background: #57332f;
+}
+
+/* Modals */
+
+:root[data-gg-admin-appearance="dark"] .gu-modal {
+  background: #22372d;
+  border: 1px solid #405849;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-form-grid label {
+  color: #c2d5c8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-form-grid input,
+:root[data-gg-admin-appearance="dark"] .gu-form-grid select,
+:root[data-gg-admin-appearance="dark"] .gu-form-grid textarea {
+  background: #192b22;
+  border-color: #405849;
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-form-grid input::placeholder,
+:root[data-gg-admin-appearance="dark"] .gu-form-grid textarea::placeholder {
+  color: #91a699;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-form-grid input:focus,
+:root[data-gg-admin-appearance="dark"] .gu-form-grid select:focus,
+:root[data-gg-admin-appearance="dark"] .gu-form-grid textarea:focus {
+  border-color: #8dbba5;
+  box-shadow: 0 0 0 3px rgba(141, 187, 165, 0.12);
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-cancel-btn {
+  background: #293f33;
+  border-color: #405849;
+  color: #d2e1d6;
+}
+
+/* Update details */
+
+:root[data-gg-admin-appearance="dark"] .gu-detail-grid div {
+  background: #192b22;
+  border-color: #405849;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-detail-grid span {
+  color: #a9bcb0;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-detail-grid strong {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-description {
+  background: #293f33;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-description h3 {
+  color: #edf5ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .gu-description p {
+  color: #c0d0c5;
+}
+
+/* Modal scrollbar */
+
+:root[data-gg-admin-appearance="dark"] .gu-modal {
+  scrollbar-color: #526e5c #22372d;
+}

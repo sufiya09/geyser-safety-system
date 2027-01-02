@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Settings,
@@ -12,38 +12,126 @@ import {
   Save,
   CheckCircle2,
   AlertCircle,
+  Sun,
+  Moon,
+  Layout,
+  RotateCcw,
 } from "lucide-react";
+
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase";
 import "./SystemAdministration.css";
 
+const DEFAULT_SETTINGS = {
+  platformName: "GEYSERGUARD",
+  emailNotifications: true,
+  safetyNotifications: true,
+  maintenanceNotifications: true,
+  twoFactor: false,
+  sessionTimeout: "30",
+  appearance: "light",
+  layout: "comfortable",
+};
+
+const STORAGE_KEY = "geyserguard_admin_preferences";
+
+function SettingToggle({ label, description, checked, onChange }) {
+  return (
+    <div className="gg-settings-toggle-row">
+      <div>
+        <strong>{label}</strong>
+        <p>{description}</p>
+      </div>
+
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        className={`gg-settings-switch ${checked ? "enabled" : ""}`}
+        onClick={() => onChange(!checked)}
+      >
+        <span />
+      </button>
+    </div>
+  );
+}
+
 export default function SystemAdministration() {
   const navigate = useNavigate();
 
-  const [settings, setSettings] = useState({
-    platformName: "GEYSERGUARD",
-    emailNotifications: true,
-    safetyNotifications: true,
-    maintenanceNotifications: true,
-    twoFactor: false,
-    sessionTimeout: "30",
+  const [settings, setSettings] = useState(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored
+        ? { ...DEFAULT_SETTINGS, ...JSON.parse(stored) }
+        : DEFAULT_SETTINGS;
+    } catch (error) {
+      console.error("Could not load preferences:", error);
+      return DEFAULT_SETTINGS;
+    }
   });
 
   const [saved, setSaved] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+
+  // Apply the saved preference when Settings opens.
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const preferences = stored
+        ? { ...DEFAULT_SETTINGS, ...JSON.parse(stored) }
+        : DEFAULT_SETTINGS;
+
+      document.documentElement.dataset.ggAdminAppearance =
+        preferences.appearance;
+
+      document.documentElement.dataset.ggAdminLayout =
+        preferences.layout;
+    } catch (error) {
+      console.error("Could not apply saved preferences:", error);
+    }
+  }, []);
 
   const updateSetting = (key, value) => {
     setSettings((previous) => ({
       ...previous,
       [key]: value,
     }));
+
     setSaved(false);
   };
 
   const handleSave = () => {
-    // These settings are currently held in local component state.
-    // Connect them to Firestore when persistent settings are implemented.
-    setSaved(true);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+
+      document.documentElement.dataset.ggAdminAppearance =
+        settings.appearance;
+
+      document.documentElement.dataset.ggAdminLayout =
+        settings.layout;
+
+      setSaved(true);
+    } catch (error) {
+      console.error("Could not save preferences:", error);
+      alert("Unable to save preferences. Please try again.");
+    }
+  };
+
+  const handleReset = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+
+      setSettings(DEFAULT_SETTINGS);
+
+      document.documentElement.dataset.ggAdminAppearance = "light";
+      document.documentElement.dataset.ggAdminLayout = "comfortable";
+
+      setSaved(false);
+    } catch (error) {
+      console.error("Could not reset preferences:", error);
+      alert("Unable to reset preferences. Please try again.");
+    }
   };
 
   const handleLogout = async () => {
@@ -66,7 +154,9 @@ export default function SystemAdministration() {
           <span className="gg-settings-eyebrow">
             CONFIGURATION
           </span>
+
           <h1>System Settings</h1>
+
           <p>
             Manage your GEYSERGUARD platform preferences and security.
           </p>
@@ -80,7 +170,7 @@ export default function SystemAdministration() {
       {saved && (
         <div className="gg-settings-success">
           <CheckCircle2 size={18} />
-          Settings updated for this session.
+          Preferences saved successfully.
         </div>
       )}
 
@@ -92,6 +182,7 @@ export default function SystemAdministration() {
             <div className="gg-settings-icon">
               <Monitor size={20} />
             </div>
+
             <div>
               <h2>General Settings</h2>
               <p>Basic platform information</p>
@@ -119,12 +210,90 @@ export default function SystemAdministration() {
           </div>
         </section>
 
+        {/* APPEARANCE AND LAYOUT */}
+        <section className="gg-settings-card">
+          <div className="gg-settings-card-heading">
+            <div className="gg-settings-icon">
+              <Sun size={20} />
+            </div>
+
+            <div>
+              <h2>Appearance & Layout</h2>
+              <p>Personalise your admin portal experience</p>
+            </div>
+          </div>
+
+          <div className="gg-settings-field">
+            <label>Appearance Theme</label>
+
+            <div className="gg-settings-choice-group">
+              <button
+                type="button"
+                className={`gg-settings-choice ${
+                  settings.appearance === "light" ? "active" : ""
+                }`}
+                onClick={() => updateSetting("appearance", "light")}
+              >
+                <Sun size={18} />
+                Light
+              </button>
+
+              <button
+                type="button"
+                className={`gg-settings-choice ${
+                  settings.appearance === "dark" ? "active" : ""
+                }`}
+                onClick={() => updateSetting("appearance", "dark")}
+              >
+                <Moon size={18} />
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <div className="gg-settings-field">
+            <label>Layout Density</label>
+
+            <div className="gg-settings-choice-group">
+              <button
+                type="button"
+                className={`gg-settings-choice ${
+                  settings.layout === "comfortable" ? "active" : ""
+                }`}
+                onClick={() =>
+                  updateSetting("layout", "comfortable")
+                }
+              >
+                <Layout size={18} />
+                Comfortable
+              </button>
+
+              <button
+                type="button"
+                className={`gg-settings-choice ${
+                  settings.layout === "compact" ? "active" : ""
+                }`}
+                onClick={() => updateSetting("layout", "compact")}
+              >
+                <Monitor size={18} />
+                Compact
+              </button>
+            </div>
+          </div>
+
+          <p className="gg-settings-note">
+            These preferences apply only to the Admin Portal.
+            Select your preferences and click Save Preferences to apply them.
+          </p>
+        </section>
+
         {/* NOTIFICATIONS */}
         <section className="gg-settings-card">
           <div className="gg-settings-card-heading">
             <div className="gg-settings-icon">
               <Bell size={20} />
             </div>
+
             <div>
               <h2>Notification Preferences</h2>
               <p>Choose which notifications you want enabled</p>
@@ -165,6 +334,7 @@ export default function SystemAdministration() {
             <div className="gg-settings-icon">
               <ShieldCheck size={20} />
             </div>
+
             <div>
               <h2>Security Settings</h2>
               <p>Manage account security preferences</p>
@@ -182,6 +352,7 @@ export default function SystemAdministration() {
 
           <div className="gg-settings-field">
             <label>Session Timeout</label>
+
             <select
               value={settings.sessionTimeout}
               onChange={(e) =>
@@ -196,12 +367,13 @@ export default function SystemAdministration() {
           </div>
         </section>
 
-        {/* SYSTEM STATUS */}
+        {/* SYSTEM INFORMATION */}
         <section className="gg-settings-card">
           <div className="gg-settings-card-heading">
             <div className="gg-settings-icon">
               <Database size={20} />
             </div>
+
             <div>
               <h2>System Information</h2>
               <p>Platform environment information</p>
@@ -228,22 +400,31 @@ export default function SystemAdministration() {
           <div className="gg-system-info-row">
             <span>Configuration</span>
             <strong className="gg-system-demo">
-              <AlertCircle size={15} /> Demo preferences
+              <AlertCircle size={15} /> Browser preferences
             </strong>
           </div>
         </section>
 
       </div>
 
-      {/* SAVE SETTINGS */}
+      {/* SAVE AND RESET */}
       <div className="gg-settings-save">
-        <button onClick={handleSave}>
+        <button
+          type="button"
+          className="gg-settings-reset-button"
+          onClick={handleReset}
+        >
+          <RotateCcw size={17} />
+          Reset Preferences
+        </button>
+
+        <button type="button" onClick={handleSave}>
           <Save size={17} />
           Save Preferences
         </button>
       </div>
 
-      {/* LOGOUT AT THE BOTTOM */}
+      {/* LOGOUT */}
       <section className="gg-settings-logout">
         <div className="gg-settings-logout-icon">
           <User size={23} />
@@ -270,27 +451,6 @@ export default function SystemAdministration() {
       <footer className="gg-settings-footer">
         GEYSERGUARD · Intelligent Monitoring. Proactive Protection.
       </footer>
-    </div>
-  );
-}
-
-function SettingToggle({ label, description, checked, onChange }) {
-  return (
-    <div className="gg-settings-toggle-row">
-      <div>
-        <strong>{label}</strong>
-        <p>{description}</p>
-      </div>
-
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        className={`gg-settings-switch ${checked ? "enabled" : ""}`}
-        onClick={() => onChange(!checked)}
-      >
-        <span />
-      </button>
     </div>
   );
 }

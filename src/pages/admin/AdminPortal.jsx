@@ -28,89 +28,167 @@ import { auth } from "../../firebase";
 
 import "./AdminPortal.css";
 
-const navigation = [
-  { title: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
-  { title: "Companies", path: "/admin/companies", icon: Building2 },
-  { title: "Users", path: "/admin/users", icon: Users },
-  { title: "Devices", path: "/admin/devices", icon: Cpu },
-  { title: "Safety Alerts", path: "/admin/alerts", icon: ShieldAlert },
-  { title: "Maintenance", path: "/admin/maintenance", icon: Wrench },
-  { title: "Daily Updates", path: "/admin/daily-updates", icon: Activity },
-  { title: "Reports", path: "/admin/reports", icon: BarChart3 },
-  { title: "System Settings", path: "/admin/system", icon: Settings },
+const navigationGroups = [
+  {
+    heading: "OVERVIEW",
+    items: [
+      {
+        name: "Dashboard",
+        path: "/admin/dashboard",
+        icon: LayoutDashboard,
+      },
+    ],
+  },
+  {
+    heading: "MANAGEMENT",
+    items: [
+      {
+        name: "Companies",
+        path: "/admin/companies",
+        icon: Building2,
+      },
+      {
+        name: "Users",
+        path: "/admin/users",
+        icon: Users,
+      },
+      {
+        name: "Devices",
+        path: "/admin/devices",
+        icon: Cpu,
+      },
+    ],
+  },
+  {
+    heading: "OPERATIONS",
+    items: [
+      {
+        name: "Safety Alerts",
+        path: "/admin/alerts",
+        icon: ShieldAlert,
+      },
+      {
+        name: "Maintenance",
+        path: "/admin/maintenance",
+        icon: Wrench,
+      },
+      {
+        name: "Daily Updates",
+        path: "/admin/daily-updates",
+        icon: Activity,
+      },
+    ],
+  },
+  {
+    heading: "INTELLIGENCE",
+    items: [
+      {
+        name: "Reports",
+        path: "/admin/reports",
+        icon: BarChart3,
+      },
+    ],
+  },
+  {
+    heading: "CONFIGURATION",
+    items: [
+      {
+        name: "Settings",
+        path: "/admin/system",
+        icon: Settings,
+      },
+    ],
+  },
 ];
 
-export function AdminLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+function AdminLayout() {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      navigate("/login", { replace: true });
+      navigate("/login");
     } catch (error) {
       console.error("Logout failed:", error);
-      alert("Unable to log out. Please try again.");
     }
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
   };
 
   return (
     <div className="gg-admin-layout">
 
       {/* SIDEBAR */}
-      <aside className={`gg-admin-sidebar ${sidebarOpen ? "open" : ""}`}>
-
+      <aside
+        className={`gg-admin-sidebar ${
+          menuOpen ? "gg-admin-sidebar-open" : ""
+        }`}
+      >
+        {/* BRAND */}
         <div className="gg-admin-brand">
           <div className="gg-admin-brand-icon">
-            <Droplets size={27} />
+            <Droplets size={25} />
           </div>
 
           <div className="gg-admin-brand-text">
             <h2>GEYSERGUARD</h2>
-            <span>HOME MONITORING</span>
+            <span>ADMIN PORTAL</span>
           </div>
 
           <button
-            className="gg-admin-close-sidebar"
-            onClick={() => setSidebarOpen(false)}
-            aria-label="Close sidebar"
+            className="gg-admin-close-menu"
+            onClick={closeMenu}
+            aria-label="Close menu"
           >
-            <X size={20} />
+            <X size={21} />
           </button>
         </div>
 
-        <div className="gg-admin-sidebar-label">
-          ADMINISTRATION
-        </div>
-
+        {/* NAVIGATION */}
         <nav className="gg-admin-navigation">
-          {navigation.map((item) => {
-            const Icon = item.icon;
+          {navigationGroups.map((group) => (
+            <div
+              className="gg-admin-nav-group"
+              key={group.heading}
+            >
+              <h4 className="gg-admin-nav-heading">
+                {group.heading}
+              </h4>
 
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === "/admin/dashboard"}
-                onClick={() => setSidebarOpen(false)}
-                className={({ isActive }) =>
-                  `gg-admin-nav-link ${isActive ? "active" : ""}`
-                }
-              >
-                <Icon size={19} />
-                <span>{item.title}</span>
-              </NavLink>
-            );
-          })}
+              {group.items.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      `gg-admin-nav-link ${
+                        isActive ? "active" : ""
+                      }`
+                    }
+                  >
+                    <Icon size={19} strokeWidth={1.8} />
+                    <span>{item.name}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
-        <div className="gg-admin-sidebar-footer">
-          <div className="gg-admin-admin-profile">
-            <div className="gg-admin-avatar">A</div>
+        {/* SIDEBAR PROFILE */}
+        <div className="gg-admin-sidebar-bottom">
+          <div className="gg-admin-profile">
+            <div className="gg-admin-avatar">AD</div>
 
             <div className="gg-admin-profile-info">
-              <strong>Administrator</strong>
-              <span>System Admin</span>
+              <strong>Platform Manager</strong>
+              <span>Administrator</span>
             </div>
           </div>
 
@@ -119,67 +197,60 @@ export function AdminLayout() {
             onClick={handleLogout}
           >
             <LogOut size={18} />
-            <span>Logout</span>
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>
 
       {/* MOBILE OVERLAY */}
-      {sidebarOpen && (
+      {menuOpen && (
         <div
           className="gg-admin-overlay"
-          onClick={() => setSidebarOpen(false)}
+          onClick={closeMenu}
         />
       )}
 
-      {/* MAIN AREA */}
+      {/* MAIN CONTENT */}
       <main className="gg-admin-main">
 
-        {/* TOP HEADER */}
+        {/* TOPBAR */}
         <header className="gg-admin-topbar">
-
           <div className="gg-admin-topbar-left">
 
             <button
-              className="gg-admin-menu-button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Open sidebar"
+              className="gg-admin-menu-toggle"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle navigation"
             >
-              <Menu size={22} />
+              <Menu size={23} />
             </button>
 
-            <div className="gg-admin-heading">
-              <h1>GEYSERGUARD</h1>
+            <div className="gg-admin-topbar-title">
+              <span>GEYSERGUARD</span>
               <p>Admin Dashboard</p>
             </div>
-
           </div>
 
           <div className="gg-admin-topbar-right">
-
             <div className="gg-admin-system-status">
               <span className="gg-admin-status-dot" />
-              <span>System Operational</span>
+              System Operational
             </div>
 
             <button
               className="gg-admin-notification"
               onClick={() => navigate("/admin/alerts")}
-              aria-label="View safety alerts"
-              title="Notifications"
+              aria-label="View notifications"
             >
               <Bell size={20} />
-              <span className="gg-admin-notification-dot" />
             </button>
-
           </div>
-
         </header>
 
         {/* PAGE CONTENT */}
-        <section className="gg-admin-page-content">
+        <div className="gg-admin-page-content">
           <Outlet />
-        </section>
+        </div>
 
       </main>
     </div>

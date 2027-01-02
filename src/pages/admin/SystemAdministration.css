@@ -1,10 +1,17 @@
 
+/* =========================================
+   GEYSERGUARD SYSTEM ADMINISTRATION
+   Emerald Green and Warm Ivory Theme
+========================================= */
+
 .gg-settings-page {
   width: 100%;
   min-width: 0;
   color: #263A33;
   font-family: "Inter", "Segoe UI", sans-serif;
 }
+
+/* PAGE HEADING */
 
 .gg-settings-heading {
   display: flex;
@@ -42,6 +49,8 @@
   color: #527C70;
 }
 
+/* SUCCESS MESSAGE */
+
 .gg-settings-success {
   display: flex;
   align-items: center;
@@ -54,11 +63,15 @@
   font-size: 12px;
 }
 
+/* SETTINGS GRID */
+
 .gg-settings-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 19px;
 }
+
+/* SETTINGS CARDS */
 
 .gg-settings-card {
   min-width: 0;
@@ -98,6 +111,8 @@
   color: #829087;
   font-size: 10px;
 }
+
+/* FORM FIELDS */
 
 .gg-settings-field {
   display: flex;
@@ -139,6 +154,8 @@
   background: #F1F2EA;
   color: #829087;
 }
+
+/* NOTIFICATION TOGGLES */
 
 .gg-settings-toggle-row {
   display: flex;
@@ -199,6 +216,8 @@
   transform: translateX(17px);
 }
 
+/* SYSTEM INFORMATION */
+
 .gg-system-info-row {
   display: flex;
   justify-content: space-between;
@@ -233,9 +252,64 @@
   color: #A77D34 !important;
 }
 
+/* APPEARANCE AND LAYOUT OPTIONS */
+
+.gg-settings-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gg-settings-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 115px;
+  padding: 10px 15px;
+  border: 1px solid #E5E2D8;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #52665C;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gg-settings-choice:hover {
+  border-color: #527C70;
+  background: #F0F4EF;
+}
+
+.gg-settings-choice.active {
+  border-color: #527C70;
+  background: #E5ECE5;
+  color: #365C4E;
+  box-shadow: 0 0 0 1px #527C70;
+}
+
+.gg-settings-choice:focus-visible {
+  outline: 2px solid #C49A52;
+  outline-offset: 3px;
+}
+
+.gg-settings-note {
+  margin: 5px 0 0;
+  color: #829087;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* SAVE AND RESET BUTTONS */
+
 .gg-settings-save {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 20px 0;
 }
 
@@ -257,6 +331,23 @@
 .gg-settings-save button:hover {
   background: #365C4E;
 }
+
+.gg-settings-save .gg-settings-reset-button {
+  border: 1px solid #D9DED6;
+  background: #FFFFFF;
+  color: #527C70;
+}
+
+.gg-settings-save .gg-settings-reset-button:hover {
+  background: #EAF0E9;
+}
+
+.gg-settings-save button:focus-visible {
+  outline: 2px solid #C49A52;
+  outline-offset: 3px;
+}
+
+/* LOGOUT SECTION */
 
 .gg-settings-logout {
   display: flex;
@@ -322,12 +413,147 @@
   cursor: wait;
 }
 
+/* FOOTER */
+
 .gg-settings-footer {
   padding: 22px 2px 8px;
   color: #89948B;
   font-size: 10px;
   text-align: center;
 }
+
+/* =========================================
+   DARK THEME - ADMIN SETTINGS ONLY
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-page {
+  color: #E7EDE9;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-heading h1,
+:root[data-gg-admin-appearance="dark"] .gg-settings-card-heading h2,
+:root[data-gg-admin-appearance="dark"] .gg-settings-toggle-row strong,
+:root[data-gg-admin-appearance="dark"] .gg-system-info-row > strong,
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-copy h2 {
+  color: #EDF3EF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-heading p,
+:root[data-gg-admin-appearance="dark"] .gg-settings-card-heading p,
+:root[data-gg-admin-appearance="dark"] .gg-settings-toggle-row p,
+:root[data-gg-admin-appearance="dark"] .gg-system-info-row > span,
+:root[data-gg-admin-appearance="dark"] .gg-settings-note,
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-copy p,
+:root[data-gg-admin-appearance="dark"] .gg-settings-footer {
+  color: #AABBB1;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-card {
+  background: #202D29;
+  border-color: #394B43;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-icon,
+:root[data-gg-admin-appearance="dark"] .gg-settings-heading-icon {
+  background: #30483D;
+  color: #D7B66F;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field label {
+  color: #C5D2CA;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field input,
+:root[data-gg-admin-appearance="dark"] .gg-settings-field select {
+  background: #17221E;
+  border-color: #46594F;
+  color: #EDF3EF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field input::placeholder {
+  color: #AABBB1;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field input[readonly] {
+  background: #293831;
+  color: #B7C5BC;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field select option {
+  background: #202D29;
+  color: #EDF3EF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-toggle-row,
+:root[data-gg-admin-appearance="dark"] .gg-system-info-row {
+  border-color: #394B43;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-choice {
+  background: #17221E;
+  border-color: #46594F;
+  color: #D5E0D8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-choice:hover {
+  background: #30483D;
+  border-color: #C49A52;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-choice.active {
+  background: #385747;
+  border-color: #D4B46C;
+  color: #FFFFFF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-success {
+  background: #254535;
+  color: #BDE5C9;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout {
+  background: #302925;
+  border-color: #665044;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-icon {
+  background: #49372F;
+  color: #E4A28E;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-button {
+  background: #202D29;
+  border-color: #80675A;
+  color: #F0B5A1;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-button:hover {
+  background: #49372F;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save .gg-settings-reset-button {
+  background: #293831;
+  border-color: #52675B;
+  color: #D5E0D8;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save .gg-settings-reset-button:hover {
+  background: #385747;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save button:not(.gg-settings-reset-button) {
+  background: #C49A52;
+  color: #172F29;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save button:not(.gg-settings-reset-button):hover {
+  background: #D8B66F;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 850px) {
   .gg-settings-layout {
@@ -358,3 +584,135 @@
     width: 100%;
   }
 }
+
+/* =========================================
+   SYSTEM SETTINGS - ADMIN DARK THEME
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-page {
+  color: #E7EDE9;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-heading h1,
+:root[data-gg-admin-appearance="dark"] .gg-settings-card-heading h2,
+:root[data-gg-admin-appearance="dark"] .gg-settings-toggle-row strong,
+:root[data-gg-admin-appearance="dark"] .gg-system-info-row > strong,
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-copy h2 {
+  color: #EDF3EF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-heading p,
+:root[data-gg-admin-appearance="dark"] .gg-settings-card-heading p,
+:root[data-gg-admin-appearance="dark"] .gg-settings-toggle-row p,
+:root[data-gg-admin-appearance="dark"] .gg-settings-note,
+:root[data-gg-admin-appearance="dark"] .gg-system-info-row > span,
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-copy p {
+  color: #AABBB1;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-heading-icon,
+:root[data-gg-admin-appearance="dark"] .gg-settings-icon {
+  background: #30483C;
+  color: #A9D0B6;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-card {
+  background: #202D29;
+  border-color: #3A4B42;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field label {
+  color: #C4D2C9;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field input,
+:root[data-gg-admin-appearance="dark"] .gg-settings-field select {
+  background: #17221E;
+  border-color: #405348;
+  color: #EDF3EF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-field input[readonly] {
+  background: #293931;
+  color: #AABBB1;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-choice {
+  background: #17221E;
+  border-color: #405348;
+  color: #C4D2C9;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-choice:hover {
+  background: #30483C;
+  border-color: #719A7F;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-choice.active {
+  background: #315541;
+  border-color: #80AD8D;
+  color: #FFFFFF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-toggle-row,
+:root[data-gg-admin-appearance="dark"] .gg-system-info-row {
+  border-bottom-color: #3A4B42;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-switch {
+  background: #53645A;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-switch.enabled {
+  background: #6C9B7B;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-success {
+  background: #263F31;
+  color: #B8E0C2;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout {
+  background: #302824;
+  border-color: #59443B;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-icon {
+  background: #49342E;
+  color: #E6A995;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-button {
+  background: #26332D;
+  border-color: #70584D;
+  color: #F0B6A5;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-logout-button:hover {
+  background: #3D302B;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save .gg-settings-reset-button {
+  background: #26332D;
+  border-color: #52675B;
+  color: #C4D9CA;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save .gg-settings-reset-button:hover {
+  background: #30483C;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save button:not(.gg-settings-reset-button) {
+  background: #47795C;
+  color: #FFFFFF;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-save button:not(.gg-settings-reset-button):hover {
+  background: #568A6B;
+}
+
+:root[data-gg-admin-appearance="dark"] .gg-settings-footer {
+  color: #91A69A;
+}
+

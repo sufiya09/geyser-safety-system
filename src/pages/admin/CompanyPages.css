@@ -1069,4 +1069,366 @@
     justify-content: center;
   }
 }
+/* =========================================
+   GEYSERGUARD - COMPANY MANAGEMENT
+   ADMIN DARK THEME
+========================================= */
 
+:root[data-gg-admin-appearance="dark"] .company-page {
+  color: #e5eee8;
+}
+
+/* PAGE HEADER */
+
+:root[data-gg-admin-appearance="dark"] .company-page-header h1,
+:root[data-gg-admin-appearance="dark"] .company-directory-heading h2,
+:root[data-gg-admin-appearance="dark"] .company-card h3,
+:root[data-gg-admin-appearance="dark"] .company-empty h3 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-page-header p,
+:root[data-gg-admin-appearance="dark"] .company-directory-heading p,
+:root[data-gg-admin-appearance="dark"] .company-category,
+:root[data-gg-admin-appearance="dark"] .company-location,
+:root[data-gg-admin-appearance="dark"] .company-empty {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-eyebrow,
+:root[data-gg-admin-appearance="dark"] .company-section-label {
+  color: #91b6a2;
+}
+
+/* SUMMARY CARDS */
+
+:root[data-gg-admin-appearance="dark"] .light-card {
+  background: #223a32;
+  border-color: #354f43;
+  color: #edf4ef;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+:root[data-gg-admin-appearance="dark"] .dark-card {
+  background: #304b40;
+  border-color: #456354;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-summary-icon {
+  background: #344f42;
+  color: #c8dfce;
+}
+
+/* DIRECTORY SECTION */
+
+:root[data-gg-admin-appearance="dark"] .company-directory-section {
+  background: #1c3029;
+  border-color: #354b40;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-count {
+  background: #304b3e;
+  color: #c5dfcd;
+}
+
+/* SEARCH AND FILTER */
+
+:root[data-gg-admin-appearance="dark"] .company-search,
+:root[data-gg-admin-appearance="dark"] .company-toolbar select {
+  background: #243b32;
+  border-color: #40594b;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-search input {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-search input::placeholder {
+  color: #91a398;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-toolbar select option {
+  background: #243b32;
+  color: #edf4ef;
+}
+
+/* COMPANY CARDS */
+
+:root[data-gg-admin-appearance="dark"] .company-card {
+  background: #243b32;
+  border-color: #3b5548;
+  box-shadow: 0 4px 13px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-gg-admin-appearance="dark"] .company-card:hover {
+  border-color: #668d76;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.23);
+}
+
+:root[data-gg-admin-appearance="dark"] .company-code {
+  color: #d8b779;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-card-stats {
+  border-color: #3b5145;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-card-stats strong {
+  color: #e4eee7;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-card-stats span {
+  color: #a0b0a5;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-card-stats svg,
+:root[data-gg-admin-appearance="dark"] .company-location svg {
+  color: #91b9a0;
+}
+
+/* COMPANY STATUS */
+
+:root[data-gg-admin-appearance="dark"] .company-status.active {
+  background: #254c37;
+  color: #9bd7ad;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-status.pending {
+  background: #554329;
+  color: #edc77d;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-status.inactive {
+  background: #503431;
+  color: #e5aaa1;
+}
+
+/* VIEW BUTTON */
+
+:root[data-gg-admin-appearance="dark"] .company-view-button {
+  background: #304b3e;
+  border-color: #496b56;
+  color: #dcebe0;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-view-button:hover {
+  background: #527c70;
+  border-color: #527c70;
+  color: #ffffff;
+}
+
+/* =========================================
+   COMPANY DETAILS PAGE
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .company-back-button {
+  background: #243b32;
+  border-color: #40594b;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-back-button:hover {
+  background: #527c70;
+  color: #ffffff;
+}
+
+/* PROFILE BANNER */
+
+:root[data-gg-admin-appearance="dark"] .company-profile-banner {
+  background: #304b40;
+  border-color: #496b56;
+}
+
+/* DETAIL STATISTICS */
+
+:root[data-gg-admin-appearance="dark"] .company-detail-stat,
+:root[data-gg-admin-appearance="dark"] .company-detail-panel {
+  background: #243b32;
+  border-color: #3b5548;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+:root[data-gg-admin-appearance="dark"] .company-detail-stat:hover {
+  border-color: #668d76;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-stat-icon {
+  background: #344f42;
+  color: #b9d9c2;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-detail-stat span {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-detail-stat strong {
+  color: #edf4ef;
+}
+
+/* DETAIL PANEL TEXT */
+
+:root[data-gg-admin-appearance="dark"] .company-section-heading h2 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-section-heading > svg,
+:root[data-gg-admin-appearance="dark"] .company-contact-row > svg {
+  color: #91b9a0;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-description {
+  color: #b5c3b9;
+}
+
+/* COMPANY INFORMATION */
+
+:root[data-gg-admin-appearance="dark"] .company-information-grid > div {
+  background: #1c3029;
+  border-color: #3b5145;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-information-grid span,
+:root[data-gg-admin-appearance="dark"] .company-contact-row span {
+  color: #9eafa3;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-information-grid strong,
+:root[data-gg-admin-appearance="dark"] .company-contact-row strong {
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-contact-row {
+  border-color: #3b5145;
+}
+
+/* CONNECTIVITY */
+
+:root[data-gg-admin-appearance="dark"] .company-connectivity > div {
+  background: #1c3029;
+  border-color: #3b5145;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-connectivity span,
+:root[data-gg-admin-appearance="dark"] .company-data-note {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-connectivity strong {
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-connectivity-bar {
+  background: #405449;
+}
+
+/* =========================================
+   ADD COMPANY MODAL
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .company-modal {
+  background: #1c3029;
+  border-color: #40594b;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-gg-admin-appearance="dark"] .company-modal-header h2 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-modal-header p {
+  color: #a5b5aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-modal-close {
+  background: #344f42;
+  color: #e5eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-modal-close:hover {
+  background: #527c70;
+  color: #ffffff;
+}
+
+/* FORM FIELDS */
+
+:root[data-gg-admin-appearance="dark"] .company-form-grid label {
+  color: #c5d8ca;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-form-grid input,
+:root[data-gg-admin-appearance="dark"] .company-form-grid select,
+:root[data-gg-admin-appearance="dark"] .company-form-grid textarea {
+  background: #243b32;
+  border-color: #496354;
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-form-grid input::placeholder,
+:root[data-gg-admin-appearance="dark"] .company-form-grid textarea::placeholder {
+  color: #91a398;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-form-grid select option {
+  background: #243b32;
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-form-grid input:focus,
+:root[data-gg-admin-appearance="dark"] .company-form-grid select:focus,
+:root[data-gg-admin-appearance="dark"] .company-form-grid textarea:focus {
+  border-color: #91b9a0;
+  box-shadow: 0 0 0 3px rgba(145, 185, 160, 0.12);
+}
+
+/* FORM ERROR */
+
+:root[data-gg-admin-appearance="dark"] .company-form-error {
+  background: #512f2d;
+  color: #ffc0b8;
+}
+
+/* MODAL ACTIONS */
+
+:root[data-gg-admin-appearance="dark"] .company-form-actions {
+  border-color: #405449;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-cancel-button {
+  background: #30483c;
+  border-color: #496354;
+  color: #dcebe0;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-cancel-button:hover {
+  background: #405d4b;
+}
+
+/* =========================================
+   INLINE MESSAGE AND DELETE POPUP OVERRIDES
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .company-page [style*="background: rgb(225"],
+:root[data-gg-admin-appearance="dark"] .company-page [style*="background-color: rgb(225"] {
+  color: #ccebd4 !important;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-page [style*="background: rgb(254"],
+:root[data-gg-admin-appearance="dark"] .company-page [style*="background-color: rgb(254"] {
+  color: #ffd0c9 !important;
+}
+
+/* MODAL SCROLLBAR */
+
+:root[data-gg-admin-appearance="dark"] .company-modal::-webkit-scrollbar {
+  width: 7px;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-modal::-webkit-scrollbar-thumb {
+  background: #527c70;
+  border-radius: 10px;
+}
+
+:root[data-gg-admin-appearance="dark"] .company-modal::-webkit-scrollbar-track {
+  background: #1c3029;
+}

@@ -1,8 +1,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
+
 import {
   Search,
-  Plus,
   RefreshCw,
   Eye,
   Pencil,
@@ -20,7 +20,6 @@ import {
 
 import {
   getDevices,
-  addDevice,
   updateDevice,
   deleteDevice as deleteDeviceFromFirebase,
 } from "./deviceData";
@@ -34,7 +33,6 @@ export default function DeviceManagement() {
 
   const [selected, setSelected] = useState(null);
   const [editing, setEditing] = useState(null);
-  const [showAdd, setShowAdd] = useState(false);
   const [deviceToDelete, setDeviceToDelete] = useState(null);
 
   const [loading, setLoading] = useState(true);
@@ -48,10 +46,11 @@ export default function DeviceManagement() {
     name: "",
     location: "",
     company: "",
-    temperature: "60",
+    temperature: "0",
+    status: "Online",
   });
 
-  // Load all users' geysers from Firestore
+  // LOAD ALL USERS' REGISTERED GEYSERS
   const loadDevices = async () => {
     try {
       setError("");
@@ -71,7 +70,7 @@ export default function DeviceManagement() {
     loadDevices();
   }, []);
 
-  // Search and filter devices
+  // SEARCH AND FILTER
   const filteredDevices = useMemo(() => {
     return devices.filter((device) => {
       const searchText = [
@@ -96,7 +95,7 @@ export default function DeviceManagement() {
     });
   }, [devices, search, filter]);
 
-  // Dashboard statistics
+  // DASHBOARD STATISTICS
   const onlineCount = devices.filter(
     (device) => device.status === "Online"
   ).length;
@@ -112,13 +111,13 @@ export default function DeviceManagement() {
   const averageTemperature = onlineDevices.length
     ? Math.round(
         onlineDevices.reduce(
-          (sum, device) => sum + device.temperature,
+          (sum, device) => sum + (Number(device.temperature) || 0),
           0
         ) / onlineDevices.length
       )
     : 0;
 
-  // Display success message
+  // SUCCESS MESSAGE
   const showSuccess = (message) => {
     setSuccess(message);
 
@@ -127,42 +126,55 @@ export default function DeviceManagement() {
     }, 3000);
   };
 
-  // Reset add/edit form
+  // RESET EDIT FORM
   const resetForm = () => {
     setForm({
       name: "",
       location: "",
       company: "",
-      temperature: "60",
+      temperature: "0",
+      status: "Online",
     });
 
     setEditing(null);
-    setShowAdd(false);
     setError("");
   };
 
-  // Open add device form
-  const openAddForm = () => {
-    setEditing(null);
+  // OPEN EDIT FORM
+  const startEdit = (device) => {
+    setEditing(device);
 
     setForm({
-      name: "",
-      location: "",
-      company: "",
-      temperature: "60",
+      name: device.name || "",
+      location: device.location || "",
+      company:
+        device.company === "—" ? "" : device.company || "",
+      temperature: String(device.temperature ?? 0),
+      status:
+        device.status === "Offline" ? "Offline" : "Online",
     });
 
-    setError("");
-    setShowAdd(true);
     setSelected(null);
+    setError("");
   };
 
-  // Add or update device
+  // SAVE DEVICE CHANGES
   const saveDevice = async (event) => {
     event.preventDefault();
 
+    if (!editing) return;
+
     if (!form.name.trim() || !form.location.trim()) {
       setError("Please enter the device name and location.");
+      return;
+    }
+
+    if (
+      !Number.isFinite(Number(form.temperature)) ||
+      Number(form.temperature) < 0 ||
+      Number(form.temperature) > 150
+    ) {
+      setError("Enter a valid temperature between 0 and 150°C.");
       return;
     }
 
@@ -174,51 +186,32 @@ export default function DeviceManagement() {
         name: form.name.trim(),
         location: form.location.trim(),
         company: form.company.trim(),
-        temperature: Number(form.temperature) || 0,
+        temperature: Number(form.temperature),
+        status: form.status,
       };
 
-      if (editing) {
-        await updateDevice(editing, deviceData);
-        showSuccess("Device updated successfully!");
-      } else {
-        await addDevice(deviceData);
-        showSuccess("Device added successfully!");
-      }
+      await updateDevice(editing, deviceData);
 
       resetForm();
       await loadDevices();
+
+      showSuccess("Device updated successfully!");
     } catch (err) {
-      console.error("Error saving device:", err);
-      setError(err.message || "Unable to save device.");
+      console.error("Error updating device:", err);
+      setError(err.message || "Unable to update device.");
     } finally {
       setSaving(false);
     }
   };
 
-  // Open edit form
-  const startEdit = (device) => {
-    setEditing(device);
-
-    setForm({
-      name: device.name || "",
-      location: device.location || "",
-      company: device.company === "—" ? "" : device.company || "",
-      temperature: String(device.temperature ?? 0),
-    });
-
-    setSelected(null);
-    setError("");
-    setShowAdd(true);
-  };
-
-  // Open custom delete confirmation
+  // OPEN DELETE CONFIRMATION
   const deleteDevice = (device) => {
     setDeviceToDelete(device);
     setSelected(null);
     setError("");
   };
 
-  // Confirm deletion in Firestore
+  // CONFIRM FIRESTORE DELETION
   const confirmDelete = async () => {
     if (!deviceToDelete) return;
 
@@ -245,7 +238,7 @@ export default function DeviceManagement() {
     }
   };
 
-  // Refresh device records
+  // REFRESH DEVICES
   const refreshDevices = () => {
     setSearch("");
     setFilter("All");
@@ -254,7 +247,8 @@ export default function DeviceManagement() {
 
   return (
     <main className="gg-devices-page">
-      {/* Page header */}
+
+      {/* PAGE HEADER */}
       <header className="gg-devices-header">
         <div>
           <span className="gg-devices-eyebrow">
@@ -263,19 +257,13 @@ export default function DeviceManagement() {
 
           <h1>Device Management</h1>
 
-          <p>Monitor and manage registered geyser devices.</p>
+          <p>
+            Monitor and manage geysers registered by users.
+          </p>
         </div>
-
-        <button
-          className="gg-device-primary-btn"
-          onClick={openAddForm}
-        >
-          <Plus size={18} />
-          Add Device
-        </button>
       </header>
 
-      {/* Success notification */}
+      {/* SUCCESS MESSAGE */}
       {success && (
         <div
           style={{
@@ -295,8 +283,8 @@ export default function DeviceManagement() {
         </div>
       )}
 
-      {/* Error notification */}
-      {error && !showAdd && (
+      {/* ERROR MESSAGE */}
+      {error && !editing && (
         <div
           style={{
             display: "flex",
@@ -315,7 +303,7 @@ export default function DeviceManagement() {
         </div>
       )}
 
-      {/* Statistics */}
+      {/* STATISTICS */}
       <section className="gg-device-stats">
         <article>
           <Activity />
@@ -350,12 +338,14 @@ export default function DeviceManagement() {
         </article>
       </section>
 
-      {/* Registered devices */}
+      {/* REGISTERED DEVICES */}
       <section className="gg-device-panel">
         <div className="gg-device-toolbar">
           <div>
             <h2>Registered Devices</h2>
-            <p>View, edit and monitor your devices.</p>
+            <p>
+              View and manage users' registered geysers.
+            </p>
           </div>
 
           <div className="gg-device-controls">
@@ -386,12 +376,14 @@ export default function DeviceManagement() {
               className="gg-device-refresh"
               onClick={refreshDevices}
               title="Refresh devices and reset filters"
+              disabled={loading}
             >
               <RefreshCw size={17} />
             </button>
           </div>
         </div>
 
+        {/* DEVICE TABLE */}
         <div className="gg-device-table-wrap">
           <table className="gg-device-table">
             <thead>
@@ -437,23 +429,25 @@ export default function DeviceManagement() {
                     <td>
                       <span className="gg-device-location">
                         <MapPin size={14} />
-                        {device.location}
+                        {device.location || "—"}
                       </span>
                     </td>
 
                     <td>{device.company || "—"}</td>
 
-                    <td>{device.temperature}°C</td>
+                    <td>{device.temperature ?? 0}°C</td>
 
                     <td>
                       <span
                         className={`gg-device-status ${
                           device.status === "Online"
                             ? "is-online"
-                            : "is-offline"
+                            : device.status === "Offline"
+                            ? "is-offline"
+                            : ""
                         }`}
                       >
-                        {device.status}
+                        {device.status || "Unknown"}
                       </span>
                     </td>
 
@@ -499,236 +493,248 @@ export default function DeviceManagement() {
         </div>
       </section>
 
-      {/* Add, edit or view device modal */}
-      {(showAdd || selected) && (
-        <div
-          className="gg-device-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              resetForm();
-              setSelected(null);
-            }
-          }}
-        >
+      {/* VIEW DEVICE DETAILS */}
+      {selected && (
+        <div className="gg-device-overlay">
           <section className="gg-device-modal">
             <button
               className="gg-device-close"
-              onClick={() => {
-                resetForm();
-                setSelected(null);
-              }}
+              onClick={() => setSelected(null)}
             >
               <X size={20} />
             </button>
 
-            {selected ? (
-              <>
-                <span className="gg-devices-eyebrow">
-                  DEVICE DETAILS
-                </span>
+            <span className="gg-devices-eyebrow">
+              DEVICE DETAILS
+            </span>
 
-                <h2>{selected.name}</h2>
+            <h2>{selected.name}</h2>
 
-                <div className="gg-device-details">
-                  <p>
-                    <strong>Device ID:</strong> {selected.id}
-                  </p>
+            <div className="gg-device-details">
+              <p>
+                <strong>Device ID:</strong> {selected.id}
+              </p>
 
-                  <p>
-                    <strong>Serial Number:</strong>{" "}
-                    {selected.serialNumber || "—"}
-                  </p>
+              <p>
+                <strong>Serial Number:</strong>{" "}
+                {selected.serialNumber || "—"}
+              </p>
 
-                  <p>
-                    <strong>Owner:</strong> {selected.owner || "Unknown"}
-                  </p>
+              <p>
+                <strong>Owner:</strong>{" "}
+                {selected.owner || "Unknown"}
+              </p>
 
-                  <p>
-                    <strong>Location:</strong> {selected.location}
-                  </p>
+              <p>
+                <strong>Location:</strong>{" "}
+                {selected.location || "—"}
+              </p>
 
-                  <p>
-                    <strong>Company / Brand:</strong>{" "}
-                    {selected.company || "—"}
-                  </p>
+              <p>
+                <strong>Company / Brand:</strong>{" "}
+                {selected.company || "—"}
+              </p>
 
-                  <p>
-                    <strong>Model / Capacity:</strong>{" "}
-                    {selected.model || "—"}
-                  </p>
+              <p>
+                <strong>Model / Capacity:</strong>{" "}
+                {selected.model || "—"}
+              </p>
 
-                  <p>
-                    <strong>Temperature:</strong>{" "}
-                    {selected.temperature}°C
-                  </p>
+              <p>
+                <strong>Temperature:</strong>{" "}
+                {selected.temperature ?? 0}°C
+              </p>
 
-                  <p>
-                    <strong>Pressure:</strong>{" "}
-                    {selected.pressure} bar
-                  </p>
+              <p>
+                <strong>Pressure:</strong>{" "}
+                {selected.pressure ?? "—"} bar
+              </p>
 
-                  <p>
-                    <strong>Status:</strong> {selected.status}
-                  </p>
+              <p>
+                <strong>Status:</strong>{" "}
+                {selected.status || "Unknown"}
+              </p>
 
-                  <p>
-                    <strong>Health:</strong>{" "}
-                    {selected.health || "Unknown"}
-                  </p>
+              <p>
+                <strong>Health:</strong>{" "}
+                {selected.health || "Unknown"}
+              </p>
 
-                  <p>
-                    <strong>Last Seen:</strong>{" "}
-                    {selected.lastSeen || "—"}
-                  </p>
+              <p>
+                <strong>Last Seen:</strong>{" "}
+                {selected.lastSeen || "—"}
+              </p>
 
-                  <p>
-                    <strong>Installed On:</strong>{" "}
-                    {selected.installedOn || "—"}
-                  </p>
+              <p>
+                <strong>Installed On:</strong>{" "}
+                {selected.installedOn || "—"}
+              </p>
 
-                  <p>
-                    <strong>Alerts:</strong> {selected.alerts ?? 0}
-                  </p>
-                </div>
+              <p>
+                <strong>Alerts:</strong>{" "}
+                {selected.alerts ?? 0}
+              </p>
+            </div>
 
-                <div className="gg-device-form-actions">
-                  <button
-                    className="gg-device-cancel-btn"
-                    onClick={() => setSelected(null)}
-                  >
-                    Close
-                  </button>
+            <div className="gg-device-form-actions">
+              <button
+                className="gg-device-cancel-btn"
+                onClick={() => setSelected(null)}
+              >
+                Close
+              </button>
 
-                  <button
-                    className="gg-device-primary-btn"
-                    onClick={() => startEdit(selected)}
-                  >
-                    <Pencil size={16} />
-                    Edit Device
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <span className="gg-devices-eyebrow">
-                  DEVICE REGISTER
-                </span>
-
-                <h2>
-                  {editing ? "Edit Device" : "Add New Device"}
-                </h2>
-
-                {error && (
-                  <p
-                    style={{
-                      color: "#b42318",
-                      marginBottom: "12px",
-                    }}
-                  >
-                    {error}
-                  </p>
-                )}
-
-                <form onSubmit={saveDevice}>
-                  <label>
-                    Device Name
-
-                    <input
-                      value={form.name}
-                      onChange={(event) =>
-                        setForm({
-                          ...form,
-                          name: event.target.value,
-                        })
-                      }
-                      placeholder="Enter device name"
-                      required
-                    />
-                  </label>
-
-                  <label>
-                    Location
-
-                    <input
-                      value={form.location}
-                      onChange={(event) =>
-                        setForm({
-                          ...form,
-                          location: event.target.value,
-                        })
-                      }
-                      placeholder="Enter location"
-                      required
-                    />
-                  </label>
-
-                  <label>
-                    Company / Brand
-
-                    <input
-                      value={form.company}
-                      onChange={(event) =>
-                        setForm({
-                          ...form,
-                          company: event.target.value,
-                        })
-                      }
-                      placeholder="Enter company or brand"
-                    />
-                  </label>
-
-                  <label>
-                    Temperature (°C)
-
-                    <input
-                      type="number"
-                      min="0"
-                      max="150"
-                      value={form.temperature}
-                      onChange={(event) =>
-                        setForm({
-                          ...form,
-                          temperature: event.target.value,
-                        })
-                      }
-                    />
-                  </label>
-
-                  <div className="gg-device-form-actions">
-                    <button
-                      type="button"
-                      className="gg-device-cancel-btn"
-                      onClick={resetForm}
-                      disabled={saving}
-                    >
-                      Cancel
-                    </button>
-
-                    <button
-                      type="submit"
-                      className="gg-device-primary-btn"
-                      disabled={saving}
-                    >
-                      {saving
-                        ? "Saving..."
-                        : editing
-                        ? "Save Changes"
-                        : "Add Device"}
-                    </button>
-                  </div>
-                </form>
-              </>
-            )}
+              <button
+                className="gg-device-primary-btn"
+                onClick={() => startEdit(selected)}
+              >
+                <Pencil size={16} />
+                Edit Device
+              </button>
+            </div>
           </section>
         </div>
       )}
 
-      {/* Custom delete confirmation popup */}
+      {/* EDIT DEVICE MODAL */}
+      {editing && (
+        <div className="gg-device-overlay">
+          <section className="gg-device-modal">
+            <button
+              className="gg-device-close"
+              onClick={resetForm}
+              disabled={saving}
+            >
+              <X size={20} />
+            </button>
+
+            <span className="gg-devices-eyebrow">
+              DEVICE MANAGEMENT
+            </span>
+
+            <h2>Edit Device</h2>
+
+            {error && (
+              <p
+                style={{
+                  color: "#b42318",
+                  marginBottom: "12px",
+                }}
+              >
+                {error}
+              </p>
+            )}
+
+            <form onSubmit={saveDevice}>
+              <label>
+                Device Name
+                <input
+                  value={form.name}
+                  onChange={(event) =>
+                    setForm({
+                      ...form,
+                      name: event.target.value,
+                    })
+                  }
+                  placeholder="Enter device name"
+                  required
+                />
+              </label>
+
+              <label>
+                Location
+                <input
+                  value={form.location}
+                  onChange={(event) =>
+                    setForm({
+                      ...form,
+                      location: event.target.value,
+                    })
+                  }
+                  placeholder="Enter location"
+                  required
+                />
+              </label>
+
+              <label>
+                Company / Brand
+                <input
+                  value={form.company}
+                  onChange={(event) =>
+                    setForm({
+                      ...form,
+                      company: event.target.value,
+                    })
+                  }
+                  placeholder="Enter company or brand"
+                />
+              </label>
+
+              <label>
+                Temperature (°C)
+                <input
+                  type="number"
+                  min="0"
+                  max="150"
+                  value={form.temperature}
+                  onChange={(event) =>
+                    setForm({
+                      ...form,
+                      temperature: event.target.value,
+                    })
+                  }
+                  required
+                />
+              </label>
+
+              <label>
+                Device Status
+                <select
+                  value={form.status}
+                  onChange={(event) =>
+                    setForm({
+                      ...form,
+                      status: event.target.value,
+                    })
+                  }
+                >
+                  <option value="Online">Online</option>
+                  <option value="Offline">Offline</option>
+                </select>
+              </label>
+
+              <div className="gg-device-form-actions">
+                <button
+                  type="button"
+                  className="gg-device-cancel-btn"
+                  onClick={resetForm}
+                  disabled={saving}
+                >
+                  Cancel
+                </button>
+
+                <button
+                  type="submit"
+                  className="gg-device-primary-btn"
+                  disabled={saving}
+                >
+                  {saving ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      )}
+
+      {/* DELETE CONFIRMATION POPUP */}
       {deviceToDelete && (
         <div
           className="gg-device-overlay"
           onMouseDown={(event) => {
-            if (event.target === event.currentTarget && !deleting) {
+            if (
+              event.target === event.currentTarget &&
+              !deleting
+            ) {
               setDeviceToDelete(null);
             }
           }}
@@ -762,7 +768,12 @@ export default function DeviceManagement() {
 
             <h2>Are you sure?</h2>
 
-            <p style={{ margin: "12px 0 22px", color: "#667085" }}>
+            <p
+              style={{
+                margin: "12px 0 22px",
+                color: "#667085",
+              }}
+            >
               Do you really want to delete{" "}
               <strong>{deviceToDelete.name}</strong>?
               This action cannot be undone.

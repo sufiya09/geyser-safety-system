@@ -1155,3 +1155,277 @@
     width: 250px;
   }
 }
+
+/* =========================================
+   GEYSERGUARD ADMIN DASHBOARD - DARK THEME
+   Applies only when Admin Dark Mode is saved
+========================================= */
+
+:root[data-gg-admin-appearance="dark"] .ggd-app {
+  background: #111c19;
+  color: #e5eee8;
+}
+
+/* Main topbar */
+
+:root[data-gg-admin-appearance="dark"] .ggd-topbar {
+  background: #1a2924;
+  border-bottom-color: #30443b;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-topbar-title strong,
+:root[data-gg-admin-appearance="dark"] .ggd-top-admin strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-topbar-title span,
+:root[data-gg-admin-appearance="dark"] .ggd-top-admin span {
+  color: #a8b9ae;
+}
+
+/* System status and notification buttons */
+
+:root[data-gg-admin-appearance="dark"] .ggd-system-status {
+  background: #20372b;
+  border-color: #385b42;
+  color: #a9ddb5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-notification-button,
+:root[data-gg-admin-appearance="dark"] .ggd-menu-toggle {
+  background: #263a32;
+  border-color: #40564a;
+  color: #e3eee7;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-notification-button:hover,
+:root[data-gg-admin-appearance="dark"] .ggd-menu-toggle:hover {
+  background: #344b40;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-notification-button span {
+  border-color: #1a2924;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-notification-popover {
+  background: #22332c;
+  border-color: #40564a;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .3);
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-notification-popover strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-notification-popover p {
+  color: #bdcbc2;
+  border-bottom-color: #3a4c42;
+}
+
+/* Dashboard metric cards */
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-card {
+  background: #1d2d26;
+  border-color: #34483d;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-content > span {
+  color: #b0c0b5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-content strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-content p {
+  color: #91a398;
+}
+
+/* Metric icon backgrounds */
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-icon.teal {
+  background: #29483c;
+  color: #8bd0b0;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-icon.blue {
+  background: #293e50;
+  color: #9bc5e8;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-icon.aqua {
+  background: #244641;
+  color: #8dd8cd;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-metric-icon.green {
+  background: #354a32;
+  color: #b1d69e;
+}
+
+/* Dashboard panels */
+
+:root[data-gg-admin-appearance="dark"] .ggd-panel {
+  background: #1d2d26;
+  border-color: #34483d;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-panel-title {
+  color: #8dc2a8;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-panel-title h2 {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-panel-title > div > span {
+  color: #a5b6aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-live {
+  background: #304638;
+  color: #b7d5b0;
+}
+
+/* Network health */
+
+:root[data-gg-admin-appearance="dark"] .ggd-network-ring {
+  border-color: #344e3e;
+  border-top-color: #c49a52;
+  border-right-color: #78ad92;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-network-ring strong,
+:root[data-gg-admin-appearance="dark"] .ggd-network-stats strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-network-ring span,
+:root[data-gg-admin-appearance="dark"] .ggd-network-stats span:not(.dot) {
+  color: #a8b9ae;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-panel-footnote {
+  border-top-color: #34483d;
+  color: #a5b6aa;
+}
+
+/* Safety intelligence */
+
+:root[data-gg-admin-appearance="dark"] .ggd-text-link {
+  color: #9acdb0;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-alert-box.critical {
+  background: #492d2a;
+  color: #f09a87;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-alert-box.warning {
+  background: #453a26;
+  color: #e5bd70;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-alert-box strong {
+  color: #f2eee8;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-alert-box span {
+  color: #c1b8aa;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-unresolved {
+  color: #b0c0b5;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-unresolved strong {
+  color: #edf4ef;
+}
+
+/* Recent activity */
+
+:root[data-gg-admin-appearance="dark"] .ggd-activity-item {
+  border-bottom-color: #34483d;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-activity-copy strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-activity-copy span,
+:root[data-gg-admin-appearance="dark"] .ggd-activity-item time {
+  color: #a8b9ae;
+}
+
+/* Device registry */
+
+:root[data-gg-admin-appearance="dark"] .ggd-register-button {
+  background: #527c70;
+  color: #fff;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-register-button:hover {
+  background: #689985;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-device-table th {
+  background: #293c32;
+  color: #b8c9bd;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-device-table td {
+  background: #1d2d26;
+  border-bottom-color: #34483d;
+  color: #c2d0c6;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-device-table td strong {
+  color: #edf4ef;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-demo-warning {
+  color: #a5b6aa;
+}
+
+/* Device status pills */
+
+:root[data-gg-admin-appearance="dark"] .ggd-status-online {
+  background: #294633;
+  color: #a6d8ad;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-status-warning {
+  background: #493d26;
+  color: #e8c477;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-status-offline {
+  background: #492d2a;
+  color: #f0a092;
+}
+
+/* Quick access */
+
+:root[data-gg-admin-appearance="dark"] .ggd-quick-grid button {
+  background: #263a30;
+  border-color: #3b5144;
+  color: #9acdb0;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-quick-grid button:hover {
+  background: #344b3d;
+  border-color: #c49a52;
+  color: #e8d5a7;
+}
+
+:root[data-gg-admin-appearance="dark"] .ggd-quick-grid button span {
+  color: #e4eee7;
+}
+
+/* Footer */
+
+:root[data-gg-admin-appearance="dark"] .ggd-footer {
+  color: #9eafa3;
+}
