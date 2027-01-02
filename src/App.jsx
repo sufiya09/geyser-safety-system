@@ -9,6 +9,7 @@ import {
 
 // Authentication
 import Login from "./pages/auth/Login.jsx";
+import Register from "./pages/auth/Register.jsx";
 
 // Admin Layout and Dashboard
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
@@ -56,7 +57,10 @@ function App() {
         <Route path="/admin/login" element={<Login />} />
         <Route path="/user/login" element={<Login />} />
 
-        {/* ADMIN DASHBOARD - HAS ITS OWN LAYOUT */}
+        {/* USER REGISTRATION */}
+        <Route path="/register" element={<Register />} />
+
+        {/* ADMIN DASHBOARD */}
         <Route
           path="/admin/dashboard"
           element={<AdminDashboard />}
@@ -75,6 +79,7 @@ function App() {
             path="companies"
             element={<CompanyManagement />}
           />
+
           <Route
             path="companies/:companyId"
             element={<CompanyDetails />}
@@ -85,6 +90,7 @@ function App() {
             path="users"
             element={<UserManagement />}
           />
+
           <Route
             path="users/:userId"
             element={<UserDetails />}
@@ -95,6 +101,7 @@ function App() {
             path="devices"
             element={<DeviceManagement />}
           />
+
           <Route
             path="devices/:id"
             element={<DeviceDetails />}
@@ -105,6 +112,7 @@ function App() {
             path="alerts"
             element={<SafetyAlertManagement />}
           />
+
           <Route
             path="alerts/:id"
             element={<SafetyAlertDetails />}
@@ -115,6 +123,7 @@ function App() {
             path="maintenance"
             element={<MaintenanceManagement />}
           />
+
           <Route
             path="maintenance/:id"
             element={<MaintenanceDetails />}

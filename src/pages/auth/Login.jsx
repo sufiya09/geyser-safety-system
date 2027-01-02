@@ -27,7 +27,10 @@ import {
   BoltOutlined,
 } from "@mui/icons-material";
 
-import { useNavigate } from "react-router-dom";
+import {
+  useNavigate,
+  Link as RouterLink,
+} from "react-router-dom";
 
 import {
   signInWithEmailAndPassword,
@@ -78,36 +81,52 @@ function Login() {
 
       const loggedInUser = userCredential.user;
 
+      // Fetch the user's Firestore profile.
+      const userRef = doc(db, "users", loggedInUser.uid);
+      const userSnapshot = await getDoc(userRef);
+
+      if (!userSnapshot.exists()) {
+        await signOut(auth);
+
+        setMessageType("error");
+        setMessage(
+          "Your account profile was not found. Please contact the administrator."
+        );
+        return;
+      }
+
+      const userData = userSnapshot.data();
+
+      // ADMIN LOGIN
       if (portal === "admin") {
-        // Verify admin permission using the user's UID.
-        const adminRef = doc(db, "users", loggedInUser.uid);
-        const adminSnapshot = await getDoc(adminRef);
-
-        if (!adminSnapshot.exists()) {
-          await signOut(auth);
-
-          setMessageType("error");
-          setMessage(
-            "Your Firebase account is valid, but admin access has not been configured yet."
-          );
-          return;
-        }
-
-        const adminData = adminSnapshot.data();
-
         if (
-          adminData.role?.toLowerCase() !== "admin" ||
-          adminData.email?.toLowerCase() !== loggedInUser.email?.toLowerCase()
+          userData.role?.toLowerCase() !== "admin" ||
+          userData.email?.toLowerCase() !== loggedInUser.email?.toLowerCase()
         ) {
           await signOut(auth);
 
           setMessageType("error");
-          setMessage("You do not have permission to access the admin portal.");
+          setMessage(
+            "You do not have permission to access the administrator portal."
+          );
           return;
         }
 
         navigate("/admin/dashboard", { replace: true });
-      } else {
+      }
+
+      // NORMAL USER LOGIN
+      else {
+        if (userData.role?.toLowerCase() !== "user") {
+          await signOut(auth);
+
+          setMessageType("error");
+          setMessage(
+            "This account is not registered as a normal user account."
+          );
+          return;
+        }
+
         navigate("/user/dashboard", { replace: true });
       }
     } catch (error) {
@@ -136,7 +155,8 @@ function Login() {
 
         default:
           setMessage(
-            "Login failed. Please check your Firebase configuration and try again."
+            error.message ||
+            "Login failed. Please try again."
           );
       }
     } finally {
@@ -162,7 +182,9 @@ function Login() {
       console.error("Password reset error:", error);
 
       setMessageType("error");
-      setMessage("Unable to send the reset email. Please check the email address.");
+      setMessage(
+        "Unable to send the reset email. Please check the email address."
+      );
     }
   };
 
@@ -191,6 +213,7 @@ function Login() {
           </Box>
 
           <Box className="gg-brand-message">
+
             <Typography className="gg-eyebrow">
               INTELLIGENT SAFETY MONITORING
             </Typography>
@@ -237,6 +260,7 @@ function Login() {
             <Typography>
               SAFETY. INTELLIGENCE. RELIABILITY.
             </Typography>
+
             <Typography>
               GEYSERGUARD © 2026
             </Typography>
@@ -256,6 +280,7 @@ function Login() {
           </Box>
 
           <Box className="gg-welcome">
+
             <Typography className="gg-welcome-label">
               WELCOME BACK
             </Typography>
@@ -268,6 +293,7 @@ function Login() {
               Sign in to continue to your safety monitoring
               dashboard.
             </Typography>
+
           </Box>
 
           <Paper elevation={0} className="gg-login-card">
@@ -290,27 +316,35 @@ function Login() {
             >
 
               <ToggleButton value="admin" className="gg-portal">
+
                 <AdminPanelSettingsOutlined />
+
                 <Box>
                   <Typography className="gg-portal-title">
                     Administrator
                   </Typography>
+
                   <Typography className="gg-portal-subtitle">
                     System Management
                   </Typography>
                 </Box>
+
               </ToggleButton>
 
               <ToggleButton value="user" className="gg-portal">
+
                 <PersonOutline />
+
                 <Box>
                   <Typography className="gg-portal-title">
                     User
                   </Typography>
+
                   <Typography className="gg-portal-subtitle">
                     User Access
                   </Typography>
                 </Box>
+
               </ToggleButton>
 
             </ToggleButtonGroup>
@@ -333,6 +367,7 @@ function Login() {
               />
 
               <Box sx={{ mt: 2.5 }}>
+
                 <Typography className="gg-field-heading">
                   Account Password
                 </Typography>
@@ -349,6 +384,7 @@ function Login() {
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end">
+
                         <IconButton
                           onClick={() =>
                             setShowPassword(!showPassword)
@@ -362,13 +398,16 @@ function Login() {
                             <Visibility />
                           )}
                         </IconButton>
+
                       </InputAdornment>
                     ),
                   }}
                 />
+
               </Box>
 
               <Box className="gg-options">
+
                 <FormControlLabel
                   control={
                     <Checkbox
@@ -389,6 +428,7 @@ function Login() {
                 >
                   Forgot Password?
                 </Button>
+
               </Box>
 
               {message && (
@@ -413,12 +453,43 @@ function Login() {
                 {loading ? "Signing in..." : "Access Dashboard"}
               </Button>
 
+              {/* REGISTRATION LINK - USER PORTAL ONLY */}
+              {portal === "user" && (
+                <Typography
+                  sx={{
+                    textAlign: "center",
+                    mt: 2.5,
+                    fontSize: "12px",
+                    color: "#78867D",
+                  }}
+                >
+                  Don't have an account?{" "}
+
+                  <Typography
+                    component={RouterLink}
+                    to="/register"
+                    sx={{
+                      color: "#A77C3D",
+                      fontWeight: 700,
+                      textDecoration: "none",
+                      "&:hover": {
+                        textDecoration: "underline",
+                      },
+                    }}
+                  >
+                    Create Account
+                  </Typography>
+
+                </Typography>
+              )}
+
             </Box>
 
           </Paper>
 
           <Box className="gg-security">
             <ShieldOutlined />
+
             <Typography>
               Secure access to your monitoring workspace
             </Typography>

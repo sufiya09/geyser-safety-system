@@ -1,6 +1,7 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import {
   ArrowLeft,
   AlertTriangle,
@@ -14,16 +15,197 @@ import {
   ClipboardList,
 } from "lucide-react";
 
-import { safetyAlerts } from "./safetyAlertData";
+import {
+  collection,
+  getDocs,
+} from "firebase/firestore";
+
+import { onAuthStateChanged } from "firebase/auth";
+
+import { auth, db } from "../../firebase/firebase";
 import "./SafetyAlertPages.css";
 
 export default function SafetyAlertDetails() {
   const navigate = useNavigate();
   const { id } = useParams();
 
-  const alert = safetyAlerts.find((item) => item.id === id);
+  const [alert, setAlert] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  if (!alert) {
+  useEffect(() => {
+    let active = true;
+
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (!currentUser) {
+        if (active) {
+          setError("Please log in to view alert details.");
+          setLoading(false);
+        }
+        return;
+      }
+
+      try {
+        setLoading(true);
+        setError("");
+
+        // Get all registered users
+        const usersSnapshot = await getDocs(
+          collection(db, "users")
+        );
+
+        let foundAlert = null;
+
+        // Search each user's alerts collection
+        for (const userDoc of usersSnapshot.docs) {
+          const alertsRef = collection(
+            db,
+            "users",
+            userDoc.id,
+            "alerts"
+          );
+
+          const alertsSnapshot = await getDocs(alertsRef);
+
+          const matchingDoc = alertsSnapshot.docs.find(
+            (docSnapshot) => docSnapshot.id === id
+          );
+
+          if (matchingDoc) {
+            const data = matchingDoc.data();
+
+            foundAlert = {
+              id: matchingDoc.id,
+              ownerUid: userDoc.id,
+
+              title:
+                data.title ||
+                data.message ||
+                data.description ||
+                "Safety Alert",
+
+              severity:
+                data.severity ||
+                data.level ||
+                data.priority ||
+                "Medium",
+
+              status: data.status || "Active",
+
+              temperature:
+                data.temperature ??
+                data.valueTemperature ??
+                null,
+
+              pressure:
+                data.pressure ??
+                null,
+
+              deviceId:
+                data.deviceId ||
+                data.geyserId ||
+                "Not specified",
+
+              deviceName:
+                data.deviceName ||
+                data.device ||
+                data.geyserName ||
+                "Not specified",
+
+              company:
+                data.company ||
+                data.brand ||
+                "Not specified",
+
+              location:
+                data.location ||
+                "Not specified",
+
+              user:
+                data.userName ||
+                data.ownerName ||
+                userDoc.data().name ||
+                userDoc.data().email ||
+                "Not specified",
+
+              assignedTo:
+                data.assignedTo ||
+                "Not assigned",
+
+              createdAt: formatDate(
+                data.createdAt || data.timestamp
+              ),
+
+              updatedAt: formatDate(
+                data.updatedAt
+              ),
+
+              description:
+                data.description ||
+                data.message ||
+                "No description provided.",
+            };
+
+            break;
+          }
+        }
+
+        if (active) {
+          if (foundAlert) {
+            setAlert(foundAlert);
+          } else {
+            setError("The requested alert could not be found.");
+          }
+        }
+      } catch (err) {
+        console.error("Error loading alert details:", err);
+
+        if (active) {
+          setError(
+            "Unable to load alert details. Check your Firestore permissions."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [id]);
+
+  function formatDate(value) {
+    if (!value) return "Not available";
+
+    try {
+      const date =
+        typeof value.toDate === "function"
+          ? value.toDate()
+          : new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return "Not available";
+      }
+
+      return date.toLocaleString();
+    } catch {
+      return "Not available";
+    }
+  }
+
+  if (loading) {
+    return (
+      <main className="sa-page">
+        <p>Loading alert details...</p>
+      </main>
+    );
+  }
+
+  if (error || !alert) {
     return (
       <main className="sa-page">
         <button
@@ -34,10 +216,14 @@ export default function SafetyAlertDetails() {
         </button>
 
         <h2>Alert not found</h2>
-        <p>The requested safety alert could not be found.</p>
+        <p>{error || "The requested safety alert could not be found."}</p>
       </main>
     );
   }
+
+  const severityClass = String(alert.severity)
+    .toLowerCase()
+    .replace(/\s+/g, "-");
 
   return (
     <main className="sa-page">
@@ -53,11 +239,12 @@ export default function SafetyAlertDetails() {
           <span className="sa-eyebrow">
             GEYSERGUARD / ALERT DETAILS
           </span>
+
           <h1>{alert.title}</h1>
           <p>Alert ID: {alert.id}</p>
         </div>
 
-        <span className={`sa-pill sa-${alert.severity.toLowerCase()}`}>
+        <span className={`sa-pill sa-${severityClass}`}>
           {alert.severity} Severity
         </span>
       </header>
@@ -128,18 +315,18 @@ export default function SafetyAlertDetails() {
 
           <div>
             <small>Device Name</small>
-            <strong>{alert.deviceName || "Not specified"}</strong>
+            <strong>{alert.deviceName}</strong>
           </div>
 
           <div>
             <small>Company</small>
-            <strong>{alert.company || "Not specified"}</strong>
+            <strong>{alert.company}</strong>
           </div>
 
           <div>
             <small>Location</small>
             <strong>
-              <MapPin size={14} /> {alert.location || "Not specified"}
+              <MapPin size={14} /> {alert.location}
             </strong>
           </div>
         </div>
@@ -154,26 +341,24 @@ export default function SafetyAlertDetails() {
         <div className="sa-detail-grid">
           <div>
             <small>Registered User</small>
-            <strong>{alert.user || "Not specified"}</strong>
+            <strong>{alert.user}</strong>
           </div>
 
           <div>
             <small>Assigned Team / Person</small>
-            <strong>{alert.assignedTo || "Not assigned"}</strong>
+            <strong>{alert.assignedTo}</strong>
           </div>
 
           <div>
             <small>Created At</small>
             <strong>
-              <CalendarDays size={14} /> {alert.createdAt || "Not available"}
+              <CalendarDays size={14} /> {alert.createdAt}
             </strong>
           </div>
 
           <div>
             <small>Last Updated</small>
-            <strong>
-              {alert.updatedAt || "Not available"}
-            </strong>
+            <strong>{alert.updatedAt}</strong>
           </div>
         </div>
       </section>
@@ -185,7 +370,7 @@ export default function SafetyAlertDetails() {
         </div>
 
         <p className="sa-detail-description">
-          {alert.description || "No description provided."}
+          {alert.description}
         </p>
       </section>
     </main>

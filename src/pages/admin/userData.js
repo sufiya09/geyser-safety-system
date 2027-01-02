@@ -2,16 +2,14 @@
 import {
   collection,
   getDocs,
-  addDoc,
   doc,
   updateDoc,
-  deleteDoc,
 } from "firebase/firestore";
 
 import { auth, db } from "../../firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
-// Get the currently logged-in user
+// Wait until Firebase restores the logged-in user
 const getLoggedInUser = () => {
   if (auth.currentUser) {
     return Promise.resolve(auth.currentUser);
@@ -34,8 +32,7 @@ const getLoggedInUser = () => {
   });
 };
 
-// Get the managedUsers subcollection
-// inside the logged-in admin's users document
+// Get the main users collection
 const getUsersCollection = async () => {
   const user = await getLoggedInUser();
 
@@ -43,67 +40,85 @@ const getUsersCollection = async () => {
     throw new Error("Please log in first.");
   }
 
-  return collection(
-    db,
-    "users",
-    user.uid,
-    "managedUsers"
-  );
+  return collection(db, "users");
 };
 
-// Get all users
+// Get all registered normal users
 export const getUsers = async () => {
   const usersCollection = await getUsersCollection();
 
   const snapshot = await getDocs(usersCollection);
 
-  return snapshot.docs.map((userDoc) => ({
-    ...userDoc.data(),
-    id: userDoc.id,
-  }));
+  return snapshot.docs
+    .map((userDoc) => {
+      const data = userDoc.data();
+
+      return {
+        id: userDoc.id,
+        uid: data.uid || userDoc.id,
+        name: data.name || data.displayName || "Unnamed User",
+        email: data.email || "",
+        phone: data.phone || "",
+        
+        // Keep the actual Firebase role separate.
+        authRole: data.role || "user",
+
+        // Customer/Manager is a display category,
+        // not the Firebase admin permission.
+        role: data.accountType || "Customer",
+
+        status: data.isActive === false ? "Inactive" : "Active",
+        createdAt: data.createdAt || null,
+      };
+    })
+    // Do not display administrator accounts as normal users.
+    .filter((user) => user.authRole.toLowerCase() !== "admin");
 };
 
-// Add a new user
-export const addUser = async (userData) => {
-  const usersCollection = await getUsersCollection();
-
-  const { id, ...data } = userData;
-
-  const documentRef = await addDoc(usersCollection, data);
-
-  return {
-    ...data,
-    id: documentRef.id,
-  };
-};
-
-// Update an existing user
+// Admin can update profile information.
+// Firebase authentication role cannot be changed here.
 export const updateUser = async (id, userData) => {
-  const usersCollection = await getUsersCollection();
+  await getLoggedInUser();
 
-  const { id: ignoredId, ...data } = userData;
+  const userRef = doc(db, "users", id);
 
-  await updateDoc(
-    doc(usersCollection, id),
-    data
-  );
+  const updatedData = {
+    name: userData.name?.trim() || "",
+    phone: userData.phone?.trim() || "",
+    accountType: userData.role || "Customer",
+    isActive: userData.status !== "Inactive",
+  };
+
+  await updateDoc(userRef, updatedData);
 
   return {
-    ...data,
     id,
+    uid: id,
+    ...updatedData,
+    email: userData.email || "",
+    authRole: "user",
+    role: updatedData.accountType,
+    status: updatedData.isActive ? "Active" : "Inactive",
   };
 };
 
-// Delete a user
-export const deleteUser = async (id) => {
-  const usersCollection = await getUsersCollection();
-
-  await deleteDoc(
-    doc(usersCollection, id)
+// Public self-registration is responsible for creating accounts.
+// Admin cannot create a Firestore-only user through this function.
+export const addUser = async () => {
+  throw new Error(
+    "Users must register through the GeyserGuard registration page."
   );
 };
 
-// Get one user by document ID
+// Do not delete Firebase user profiles through this function.
+// Account deletion requires a secure Firebase Admin SDK backend.
+export const deleteUser = async () => {
+  throw new Error(
+    "User deletion is not available yet. Use account deactivation instead."
+  );
+};
+
+// Get one user by UID
 export const getUserById = async (id) => {
   const users = await getUsers();
 
